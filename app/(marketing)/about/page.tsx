@@ -60,7 +60,7 @@ export default function AboutPage() {
           <div>
             No. 05 &nbsp;·&nbsp; <strong>About SR Fab Tech</strong> &nbsp;·&nbsp; The workshop &amp; the studio
           </div>
-          <span className="estd">Est. 2018 · Mylapore, Chennai</span>
+          <span className="estd">Est. 2018 · Thirumudivakkam, Chennai</span>
         </div>
 
         <div className="ab-hero__grid">
@@ -75,7 +75,7 @@ export default function AboutPage() {
 
             <div className="ab-hero__body">
               <p>
-                SR Fab Tech began in 2018 with a single workshop in Mylapore and a single belief — that{' '}
+                SR Fab Tech began in 2018 with a single workshop in Thirumudivakkam and a single belief — that{' '}
                 <strong>fine manufacturing and smart marketing belong under one roof.</strong> Most
                 premium goods are made by craftspeople, then handed to agencies who don&apos;t know the
                 material. We do both.
@@ -92,7 +92,7 @@ export default function AboutPage() {
               <span>
                 — Sundar Raman, <em>Founder &amp; CEO</em>
               </span>
-              <strong>Mylapore · 2026</strong>
+              <strong>Thirumudivakkam · 2026</strong>
             </div>
           </div>
 
@@ -301,7 +301,7 @@ export default function AboutPage() {
 
           <div className="team__foot" id="careers">
             <span>— Workshop tours by appointment</span>
-            <strong>Mylapore, Chennai · Tue / Thu / Fri</strong>
+            <strong>Thirumudivakkam, Chennai · Tue / Thu / Fri</strong>
             <Link href="/for-brands#inquire">Request a visit →</Link>
           </div>
         </div>

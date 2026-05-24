@@ -41,7 +41,7 @@ const CONTACTS = [
   {
     href: '#visit',
     label: '— Workshop',
-    value: <>Workshop 4, Mylapore, <em>Chennai</em></>,
+    value: <>Workshop 4, Thirumudivakkam, <em>Chennai</em></>,
     icon: (
       <svg viewBox="0 0 18 18">
         <path d="M9 2 C 5 2, 3 5, 3 8 C 3 12, 9 16, 9 16 C 9 16, 15 12, 15 8 C 15 5, 13 2, 9 2 Z" />
@@ -155,7 +155,7 @@ export default function ContactPage() {
             </p>
             <p>
               Tell us what you&apos;re building. <em>If a partnership is the right fit,</em> our team
-              in Mylapore replies with a sample kit, a quote, and a calendar invitation — usually
+              in Thirumudivakkam replies with a sample kit, a quote, and a calendar invitation — usually
               within two business days.
             </p>
           </div>

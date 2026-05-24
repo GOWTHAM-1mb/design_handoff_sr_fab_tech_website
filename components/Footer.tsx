@@ -34,9 +34,9 @@ export function Footer() {
           <BrandLockup variant="footer" />
           <p className="footer__tagline">&ldquo;We make the box, not the marketing.&rdquo;</p>
           <p className="footer__address">
-            <strong>Workshop 4, Mylapore</strong>
+            <strong>Workshop 4, Thirumudivakkam</strong>
             <br />
-            Chennai 600 004
+            Chennai 600 044
             <br />
             Tamil Nadu, India
           </p>
@@ -126,7 +126,7 @@ export function Footer() {
       <div className="footer__bottom">
         <div className="left">
           © 2026 SR Fab Tech Manufacturing K.K. &nbsp;·&nbsp;{' '}
-          <em>Made to order from Mylapore, Chennai.</em>
+          <em>Made to order from Thirumudivakkam, Chennai.</em>
         </div>
         <div className="right">
           <Link href="/privacy">Privacy</Link>

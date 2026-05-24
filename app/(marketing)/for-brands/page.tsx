@@ -269,7 +269,7 @@ export default function ForBrandsPage() {
               </h2>
               <p>
                 The shortest path to a sample kit and a quote. Replies usually arrive within two
-                business days from our partnerships desk in Mylapore.
+                business days from our partnerships desk in Thirumudivakkam.
               </p>
               <p>
                 Not a brand owner? <em>Press &amp; press inquiries:</em>{' '}
@@ -283,7 +283,7 @@ export default function ForBrandsPage() {
                 </div>
                 <div>
                   <span>— Workshop</span>
-                  <strong>Workshop 4,<br />Mylapore, Chennai</strong>
+                  <strong>Workshop 4,<br />Thirumudivakkam, Chennai</strong>
                 </div>
                 <div>
                   <span>— Phone</span>

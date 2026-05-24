@@ -57,7 +57,7 @@ export default function HomePage() {
             <div className="hero__foot">
               <div>
                 <span>— Workshop</span>
-                <strong>Mylapore, Chennai</strong>
+                <strong>Thirumudivakkam, Chennai</strong>
                 <small>Established 2018</small>
               </div>
               <div>

@@ -286,7 +286,7 @@ export default function ProductsPage() {
           </Link>
         </div>
         <div className="cta-banner__foot">
-          <span>Posted from Mylapore, Chennai</span>
+          <span>Posted from Thirumudivakkam, Chennai</span>
           <span>
             <strong>No commitment</strong> · 5–7 business days · Includes spec sheet, finish chips, and one B-04 sample
           </span>

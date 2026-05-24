@@ -8,7 +8,7 @@ const SERVICES = [
   {
     n: '01', tag: '— Studio',
     title: <>Product <em>Photography.</em></>,
-    desc: 'Daylit, top-down, in-studio. Twelve hero shots, twenty-four lifestyle frames, and the unboxing sequence — shot in our Mylapore studio.',
+    desc: 'Daylit, top-down, in-studio. Twelve hero shots, twenty-four lifestyle frames, and the unboxing sequence — shot in our Thirumudivakkam studio.',
     delivers: '36 frames · 14 days',
     icon: (
       <svg viewBox="0 0 40 40">
