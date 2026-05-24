@@ -1854,6 +1854,48 @@ details[open] .faq__toggle::after { transform: translate(-50%, -50%) scaleY(0); 
 /* ——————————————————————————————————————
    Facility Page Custom Styles
    —————————————————————————————————————— */
+.fac-page .crumb {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: var(--s-5);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s-8);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+.fac-page .crumb strong {
+  color: var(--charcoal);
+  font-weight: 500;
+}
+.fac-page .crumb em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold-700);
+}
+
+.fac-page .hero {
+  padding-bottom: var(--s-9);
+}
+.fac-page .hero__image {
+  aspect-ratio: 7 / 5;
+  min-height: 0;
+  height: auto;
+  border: 1px solid var(--line-strong);
+}
+.fac-page .hero__inner {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--s-7);
+  align-items: end;
+  padding: 0 0 var(--s-5);
+}
 .hero__meta {
   margin-top: var(--s-4);
   display: grid; grid-template-columns: repeat(2, 1fr);
@@ -2230,6 +2272,7 @@ details[open] .faq__toggle::after { transform: translate(-50%, -50%) scaleY(0); 
    Facility Responsive
    —————————————————————————————————————— */
 @media (max-width: 1100px) {
+  .fac-page .hero__inner { grid-template-columns: 1fr; gap: var(--s-6); }
   .fac-stats__inner { grid-template-columns: repeat(2, 1fr); gap: var(--s-5); }
   .fac-stat { border-right: 0; padding: var(--s-4) 0; border-bottom: 1px solid rgba(249,246,241,0.16); }
   .fac-stat:nth-last-child(-n+2) { border-bottom: 0; }
@@ -2242,6 +2285,7 @@ details[open] .faq__toggle::after { transform: translate(-50%, -50%) scaleY(0); 
   .fac-quality { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .fac-page .crumb { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
   .fac-stats__inner { grid-template-columns: 1fr; padding: var(--s-6) var(--s-5); }
   .fac-stat { border-right: 0; }
   .machines { grid-template-columns: 1fr; }

@@ -135,13 +135,13 @@ const BADGES = [
 
 export default function FacilityPage() {
   return (
-    <>
-      <div className="crumb">
-        <div>No. 07 &nbsp;·&nbsp; <strong>The facility</strong> &nbsp;·&nbsp; Production capability brief</div>
-        <em>Thirumudivakkam · Chennai · Est. 2018</em>
-      </div>
-
+    <div className="fac-page">
       <section className="hero">
+        <div className="crumb">
+          <div>No. 07 &nbsp;·&nbsp; <strong>The facility</strong> &nbsp;·&nbsp; Production capability brief</div>
+          <em>Thirumudivakkam · Chennai · Est. 2018</em>
+        </div>
+
         <div className="hero__inner">
           <div className="hero__left">
             <div className="hero__eyebrow">Our Manufacturing Facility</div>
@@ -169,8 +169,6 @@ export default function FacilityPage() {
 
           <ImagePlaceholder
             className="hero__image"
-            src="/images/facility/workshop-floor.png"
-            alt="SR Fab Tech workshop floor, looking east — Thirumudivakkam"
             priority
             sizes="(max-width: 1100px) 100vw, 55vw"
             meta="— No. 01 / Production floor · Wide"
@@ -309,6 +307,6 @@ export default function FacilityPage() {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }
