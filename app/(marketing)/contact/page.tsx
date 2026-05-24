@@ -183,7 +183,7 @@ export default function ContactPage() {
           </div>
 
           <div className="lhs__hours" id="visit">
-            <div>
+            <div id="tour">
               <span>— Studio hours</span>
               <strong>Mon – Fri · 09:30 – 18:30 IST</strong>
               <small>Tours by appointment Tue / Thu / Fri.</small>

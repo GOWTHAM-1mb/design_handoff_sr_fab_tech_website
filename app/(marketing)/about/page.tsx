@@ -99,7 +99,7 @@ export default function AboutPage() {
           <div className="ab-hero__image">
             {/* Real workshop photo — place file at public/images/hero/about-workshop.jpg */}
             <Image
-              src="/images/hero/about-workshop.jpg"
+              src="/images/hero/about-workshop.png"
               alt="SR Fab Tech workshop floor, mid-morning daylight, lacquering bay"
               fill
               className="object-cover"

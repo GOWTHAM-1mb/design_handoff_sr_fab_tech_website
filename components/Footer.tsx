@@ -20,9 +20,9 @@ const partnershipLinks = [
 
 const workshopLinks = [
   { href: '/about', label: 'About' },
-  { href: '/about#journal', label: 'The Journal' },
+  { href: '/facility', label: 'The facility' },
+  { href: '/contact#tour', label: 'Factory tours' },
   { href: '/about#provenance', label: 'Provenance' },
-  { href: '/contact#visit', label: 'Tours' },
   { href: '/about#careers', label: 'Careers' },
 ];
 

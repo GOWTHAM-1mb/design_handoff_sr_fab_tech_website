@@ -22,6 +22,7 @@ The site degrades gracefully to the striped placeholder when a file is absent.
 | Meal prep brands | `for-brands/meal-prep.jpg` | 3 : 2 | 600 × 400 px | Stacked bento boxes ready for delivery, clean kitchen backdrop |
 | Restaurant chains | `for-brands/restaurant.jpg` | 3 : 2 | 600 × 400 px | Restaurant counter / plating scene with bento |
 | Lifestyle & wellness | `for-brands/lifestyle.jpg` | 3 : 2 | 600 × 400 px | Slow-living/mindful-eating scene — natural materials, no clutter |
+| Facility overview | `facility/workshop-floor.jpg` | 3 : 2 | 1200 × 800 px | Wide-angle shot of the Thirumudivakkam workshop floor, four finishing lines, daylight casting over organized wood stocks — no faces |
 
 ---
 
