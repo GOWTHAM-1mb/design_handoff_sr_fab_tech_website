@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>06 — Brand expression · SR Fab Tech</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(249, 246, 241, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px var(--s-8);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .nav a { color: var(--charcoal); text-decoration: none; }
+  .nav a:hover { color: var(--forest); }
+  .nav__crumb span { color: var(--ink-60); }
+
+  /* — Logo lockup — */
+  .lockup-frame {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .lockup-stage {
+    background: var(--warm-white);
+    padding: var(--s-9) var(--s-7);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lockup {
+    display: flex; align-items: center; gap: var(--s-4);
+  }
+  .lockup__glyph {
+    width: 56px; height: 56px; border: 2px solid var(--charcoal);
+    position: relative;
+  }
+  .lockup__glyph::before,
+  .lockup__glyph::after { content: ''; position: absolute; background: var(--charcoal); }
+  .lockup__glyph::before { left: 50%; top: 6px; bottom: 6px; width: 2px; transform: translateX(-50%); }
+  .lockup__glyph::after  { top: 50%; left: 6px; right: 6px; height: 2px; transform: translateY(-50%); }
+  .lockup__word { font-family: var(--font-serif); font-size: 44px; line-height: 1; letter-spacing: -0.01em; }
+  .lockup__word em { font-style: italic; font-weight: 500; }
+  .lockup__sub {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--ink-60);
+    margin-top: 6px;
+  }
+
+  /* small lockup variations */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .logo-cell {
+    background: var(--warm-white);
+    padding: var(--s-6) var(--s-5);
+    min-height: 200px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .logo-cell .meta {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--ink-60);
+  }
+  .logo-cell.dark { background: var(--charcoal); color: var(--warm-white); }
+  .logo-cell.dark .meta { color: var(--gold-300); }
+  .logo-cell.forest { background: var(--forest); color: var(--warm-white); }
+  .logo-cell.forest .meta { color: var(--gold-300); }
+  .logo-cell.beige { background: var(--matte-beige); }
+
+  .mark--mono { font-family: var(--font-serif); font-size: 32px; letter-spacing: -0.005em; }
+  .mark--mono em { font-style: italic; }
+  .mark--glyph { width: 44px; height: 44px; border: 2px solid currentColor; position: relative; }
+  .mark--glyph::before { content:''; position:absolute; top:5px; bottom:5px; left:50%; width:2px; background: currentColor; transform: translateX(-50%); }
+  .mark--glyph::after  { content:''; position:absolute; left:5px; right:5px; top:50%; height:2px; background: currentColor; transform: translateY(-50%); }
+
+  /* Clearspace */
+  .clearspace {
+    position: relative;
+    background: var(--matte-beige);
+    padding: 64px;
+    display: inline-block;
+  }
+  .clearspace::before {
+    content: '';
+    position: absolute; inset: 16px;
+    border: 1px dashed var(--forest-300);
+  }
+  .clearspace::after {
+    content: 'X';
+    position: absolute; top: 6px; left: 6px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em;
+    color: var(--forest);
+  }
+
+  /* — Imagery treatment — */
+  .imagery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-4);
+  }
+  .img-frame {
+    background:
+      repeating-linear-gradient(135deg, rgba(45,74,62,0.06) 0 1px, transparent 1px 14px),
+      var(--matte-beige);
+    aspect-ratio: 4/5;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .img-frame span {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60);
+    background: var(--warm-white);
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+  }
+  .img-frame::after {
+    content: attr(data-meta);
+    position: absolute; bottom: 12px; left: 12px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--forest);
+  }
+
+  .img-caption {
+    margin-top: var(--s-3);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-60);
+    display: flex; justify-content: space-between;
+  }
+  .img-caption strong { color: var(--charcoal); font-weight: 500; }
+
+  /* — Spread mock — */
+  .spread {
+    background: var(--warm-white);
+    border: 1px solid var(--line);
+    padding: var(--s-7);
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-6);
+    min-height: 540px;
+  }
+  .spread__l { display: flex; flex-direction: column; gap: var(--s-4); }
+  .spread__l .e { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--forest); }
+  .spread__l h2 { font-family: var(--font-serif); font-weight: 400; font-size: 56px; line-height: 1.05; letter-spacing: -0.01em; margin: 0; }
+  .spread__l h2 em { font-style: italic; }
+  .spread__l p { font-size: 14px; color: var(--ink-60); margin: 0; max-width: 36ch; line-height: 1.55; }
+  .spread__l .meta {
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+    padding-top: var(--s-4);
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s-4);
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60);
+  }
+  .spread__l .meta strong { color: var(--charcoal); display: block; font-family: var(--font-serif); font-weight: 400; font-size: 18px; letter-spacing: 0; text-transform: none; margin-top: 4px; }
+  .spread__r {
+    background:
+      repeating-linear-gradient(135deg, rgba(45,74,62,0.06) 0 1px, transparent 1px 16px),
+      var(--matte-beige);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .spread__r span {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60);
+    background: var(--warm-white);
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+  }
+  .spread__r::after {
+    content: 'PRODUCT · 4 / 5';
+    position: absolute; bottom: 12px; left: 12px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; color: var(--forest);
+  }
+
+  /* email signature card */
+  .stationery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+  }
+  .stat-card {
+    background: var(--warm-white);
+    border: 1px solid var(--line);
+    padding: var(--s-6);
+    min-height: 260px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .stat-card.beige { background: var(--matte-beige); border-color: var(--line-strong); }
+  .stat-card__brand { display: flex; align-items: center; gap: 10px; }
+  .stat-card__brand .g { width: 22px; height: 22px; border: 1.5px solid var(--charcoal); position: relative; }
+  .stat-card__brand .g::before { content:''; position:absolute; top:2px; bottom:2px; left:50%; width:1.5px; background: var(--charcoal); transform: translateX(-50%); }
+  .stat-card__brand .g::after  { content:''; position:absolute; left:2px; right:2px; top:50%; height:1.5px; background: var(--charcoal); transform: translateY(-50%); }
+  .stat-card__brand .w { font-family: var(--font-serif); font-size: 18px; }
+  .stat-card__brand .w em { font-style: italic; }
+  .stat-card h4 { font-family: var(--font-serif); font-weight: 400; font-size: 24px; line-height: 1.2; margin: var(--s-4) 0 var(--s-3); }
+  .stat-card .data { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-60); line-height: 1.6; }
+  .stat-card .data strong { color: var(--charcoal); font-weight: 500; }
+
+  /* Tone-of-package */
+  .package-mark {
+    position: relative;
+    background: var(--matte-beige);
+    aspect-ratio: 5/3;
+    padding: var(--s-6);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .package-mark::before {
+    content: '';
+    position: absolute; top: 0; bottom: 0; left: 50%;
+    width: 1px; background: var(--line-strong);
+  }
+  .package-mark .corner-tl {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--charcoal);
+  }
+  .package-mark .corner-tr {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60);
+    text-align: right;
+  }
+  .package-mark .center {
+    text-align: center;
+  }
+  .package-mark .center h3 {
+    font-family: var(--font-serif); font-weight: 400; font-size: 40px;
+    margin: 0; line-height: 1.05;
+  }
+  .package-mark .center h3 em { font-style: italic; }
+  .package-mark .center p {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink-60); margin: 6px 0 0;
+  }
+  .package-mark .seal {
+    align-self: end;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif); font-style: italic; color: var(--charcoal);
+    font-size: 14px;
+  }
+
+  /* Misuse */
+  .misuse {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .mis {
+    background: var(--warm-white);
+    padding: var(--s-5);
+    min-height: 200px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+  }
+  .mis::before {
+    content: '';
+    position: absolute; top: 8px; right: 8px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #F4E6E3; color: #8B3A30;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  }
+  .mis::before { content: '✗'; }
+  .mis .demo { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 90px; }
+  .mis p { font-size: 12px; color: var(--ink-60); margin: 0; line-height: 1.5; }
+  .mis p strong { color: var(--charcoal); font-weight: 500; display: block; margin-bottom: 4px; }
+
+  .mis-1 { background: linear-gradient(135deg, #C9A84C, #8B3A30); }
+  .mis-1 .lockup__word { color: white; font-family: var(--font-serif); font-size: 28px; }
+  .mis-2 .lockup__word { font-family: 'Comic Sans MS', cursive; font-size: 28px; }
+  .mis-3 .lockup { transform: skew(-12deg); }
+  .mis-3 .lockup__word { font-family: var(--font-serif); font-size: 28px; }
+  .mis-4 .lockup__word { font-family: var(--font-serif); font-size: 28px; color: var(--gold); }
+  .mis-4 { background: var(--gold-300); }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html">← SR Fab Tech / Design System</a>
+    <div class="nav__crumb">06 · <span>Brand expression</span></div>
+  </nav>
+
+  <main class="ds-page">
+    <header class="ds-page__head">
+      <div>
+        <div class="eyebrow">Chapter 06</div>
+        <h1 class="ds-page__title">Brand expression.</h1>
+      </div>
+      <div class="ds-page__crumb">Logo · Layout · Stationery</div>
+    </header>
+
+    <!-- Logo -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">6.1 — The mark</div>
+        <div>
+          <h2 class="ds-section__heading">A cross-section of a four-compartment box, beside the wordmark.</h2>
+          <p class="ds-section__desc">The glyph reads as a window through the lid — equal-armed, hand-ruled. The wordmark sets in Playfair Display: roman "Bento" and italic "Forge", to mark the seam between intention and craft.</p>
+        </div>
+      </div>
+
+      <div class="lockup-frame">
+        <div class="lockup-stage">
+          <div class="lockup">
+            <div class="lockup__glyph"></div>
+            <div>
+              <div class="lockup__word">SR <em>Fab Tech</em></div>
+              <div class="lockup__sub">— Manufacturer of bento systems</div>
+            </div>
+          </div>
+        </div>
+        <div class="lockup-stage" style="background: var(--matte-beige); flex-direction: column; gap: var(--s-5); align-items: flex-start; justify-content: center;">
+          <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-60); align-self: stretch;">— Specification</div>
+          <dl style="display: grid; grid-template-columns: 100px 1fr; row-gap: 8px; margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--charcoal);">
+            <dt style="color: var(--ink-60);">Glyph</dt><dd style="margin:0;">Equal-armed cross within square, 8% inset</dd>
+            <dt style="color: var(--ink-60);">Stroke</dt><dd style="margin:0;">1.5 px at 22 / 28 px sizes; 2 px at 44 px+</dd>
+            <dt style="color: var(--ink-60);">Wordmark</dt><dd style="margin:0;">Playfair Display, 400 / italic 500</dd>
+            <dt style="color: var(--ink-60);">Tracking</dt><dd style="margin:0;">−0.005 em</dd>
+            <dt style="color: var(--ink-60);">Gap</dt><dd style="margin:0;">Glyph width × 0.4</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logo variants -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">6.2 — Variants</div>
+        <div>
+          <h2 class="ds-section__heading">One mark, four contexts.</h2>
+          <p class="ds-section__desc">Primary lockup, secondary wordmark, glyph alone, and dark-surface inverse.</p>
+        </div>
+      </div>
+
+      <div class="logo-grid">
+        <div class="logo-cell">
+          <div class="meta">— 01 / Primary</div>
+          <div style="display: flex; align-items: center; gap: var(--s-3); justify-content: center;">
+            <div class="mark--glyph"></div>
+            <div class="mark--mono">SR <em>Fab Tech</em></div>
+          </div>
+          <div class="meta">≥ 32 px</div>
+        </div>
+        <div class="logo-cell">
+          <div class="meta">— 02 / Wordmark</div>
+          <div style="display: flex; align-items: center; justify-content: center;">
+            <div class="mark--mono">SR <em>Fab Tech</em></div>
+          </div>
+          <div class="meta">Email, docs</div>
+        </div>
+        <div class="logo-cell beige">
+          <div class="meta">— 03 / Glyph</div>
+          <div style="display: flex; align-items: center; justify-content: center;">
+            <div class="mark--glyph" style="width: 56px; height: 56px;"></div>
+          </div>
+          <div class="meta">Favicon, seal</div>
+        </div>
+        <div class="logo-cell forest">
+          <div class="meta">— 04 / Inverse</div>
+          <div style="display: flex; align-items: center; gap: var(--s-3); justify-content: center;">
+            <div class="mark--glyph"></div>
+            <div class="mark--mono">SR <em>Fab Tech</em></div>
+          </div>
+          <div class="meta">Dark surfaces</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clearspace -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">6.3 — Clearspace &amp; misuse</div>
+        <div>
+          <h2 class="ds-section__heading">Give the mark room. Don't dress it up.</h2>
+          <p class="ds-section__desc">Clearspace is one X — equal to the glyph height — on every side. Never stretch, recolor, or apply effects.</p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s-5); align-items: start;">
+        <div>
+          <div class="clearspace">
+            <div class="lockup">
+              <div class="lockup__glyph" style="width: 40px; height: 40px;"></div>
+              <div class="lockup__word" style="font-size: 32px;">SR <em>Fab Tech</em></div>
+            </div>
+          </div>
+          <p style="margin-top: var(--s-4); font-size: 13px; color: var(--ink-60); max-width: 44ch; line-height: 1.55;">
+            X = glyph height. Maintain on all four sides. Increase to 2X on packaging and stationery; decrease only on app icon sheets.
+          </p>
+        </div>
+
+        <div class="misuse">
+          <div class="mis mis-1">
+            <div class="demo"><div class="lockup__word">SR <em>Fab Tech</em></div></div>
+            <p><strong>Don't gradient.</strong> The mark sits on solid color from the palette.</p>
+          </div>
+          <div class="mis mis-2">
+            <div class="demo"><div class="lockup__word">SR <em>Fab Tech</em></div></div>
+            <p><strong>Don't substitute fonts.</strong> Playfair Display only.</p>
+          </div>
+          <div class="mis mis-3">
+            <div class="demo"><div class="lockup"><div class="lockup__glyph" style="width:32px;height:32px;"></div><div class="lockup__word">SR <em>Fab Tech</em></div></div></div>
+            <p><strong>Don't skew or rotate.</strong> The lockup stays horizontal, level.</p>
+          </div>
+          <div class="mis mis-4">
+            <div class="demo"><div class="lockup__word">SR <em>Fab Tech</em></div></div>
+            <p><strong>Don't tint-on-tint.</strong> Gold on gold loses the mark.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layout principles -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">6.4 — Editorial layout</div>
+        <div>
+          <h2 class="ds-section__heading">Asymmetric, paper-like, anchored.</h2>
+          <p class="ds-section__desc">5/7 split. Title left in serif, product right in image. Caption rail along the bottom edge.</p>
+        </div>
+      </div>
+
+      <div class="spread">
+        <div class="spread__l">
+          <div class="e">— No. 04 / Heritage program</div>
+          <h2>The Sōrin, in <em>Negoro lacquer.</em></h2>
+          <p>Five compartments, hand-applied vermilion over black, six weeks of curing in temperature-controlled cabinets. Released in lots of sixty, by allocation only.</p>
+          <div class="meta">
+            <div>— Lead time<strong>14 weeks</strong></div>
+            <div>— MOQ<strong>60</strong></div>
+            <div>— From<strong>¥12,400</strong></div>
+          </div>
+        </div>
+        <div class="spread__r">
+          <span>Image · 5 : 7 · centered</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Imagery direction -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">6.5 — Imagery direction</div>
+        <div>
+          <h2 class="ds-section__heading">Top-down, daylight, paper backgrounds.</h2>
+          <p class="ds-section__desc">Three angles only. No people. No lifestyle staging. The product, its compartments, and its finish.</p>
+        </div>
+      </div>
+
+      <div class="imagery">
+        <div>
+          <div class="img-frame" data-meta="01 / TOP-DOWN">
+            <span>Image · 4:5</span>
+          </div>
+          <div class="img-caption"><span>Top-down</span><strong>The catalog shot</strong></div>
+        </div>
+        <div>
+          <div class="img-frame" data-meta="02 / 3/4 VIEW">
+            <span>Image · 4:5</span>
+          </div>
+          <div class="img-caption"><span>3/4 view</span><strong>The finish shot</strong></div>
+        </div>
+        <div>
+          <div class="img-frame" data-meta="03 / DETAIL">
+            <span>Image · 4:5</span>
+          </div>
+          <div class="img-caption"><span>Detail</span><strong>The craft shot</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stationery / package -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">6.6 — Applied</div>
+        <div>
+          <h2 class="ds-section__heading">Business card, quote header, shipping seal.</h2>
+          <p class="ds-section__desc">Where the brand lives in the world. Restraint reads tactile in print.</p>
+        </div>
+      </div>
+
+      <div class="stationery">
+        <div class="stat-card">
+          <div class="stat-card__brand">
+            <div class="g"></div>
+            <div class="w">SR <em>Fab Tech</em></div>
+          </div>
+          <h4>Yuto Mori</h4>
+          <div class="data">
+            <strong>Founder &amp; Master Craftsman</strong><br />
+            yuto@srfabtech.co · +81 3 5555 0142<br />
+            Workshop 4, Kuramae, Tokyo
+          </div>
+        </div>
+        <div class="stat-card beige">
+          <div class="stat-card__brand">
+            <div class="g"></div>
+            <div class="w">SR <em>Fab Tech</em></div>
+          </div>
+          <h4>Quote · 4821</h4>
+          <div class="data">
+            <strong>Hoshi Hospitality Group</strong><br />
+            Attn. Mei Tanaka<br />
+            Issued 24 May 2026 · Valid 30 days<br />
+            B-12 Hinoki Service · 1,200 units · ¥1,980
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--s-4); display: grid; grid-template-columns: 1fr; gap: var(--s-4);">
+        <div class="package-mark">
+          <div>
+            <div class="corner-tl">SR <em style="font-family: var(--font-serif); font-style: italic;">Fab Tech</em></div>
+          </div>
+          <div class="center">
+            <h3>The Sōrin, <em>vermilion</em>.</h3>
+            <p>— Lot 04 · Allocation 12 of 60 · 2026</p>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: end;">
+            <div class="corner-tl" style="color: var(--ink-60);">— Made in Tokyo, hand-finished</div>
+            <div class="seal"><em>04</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

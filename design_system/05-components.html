@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>05 — Components · SR Fab Tech</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(249, 246, 241, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px var(--s-8);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .nav a { color: var(--charcoal); text-decoration: none; }
+  .nav a:hover { color: var(--forest); }
+  .nav__crumb span { color: var(--ink-60); }
+
+  /* shared component canvas */
+  .stage {
+    border: 1px solid var(--line);
+    background: var(--warm-white);
+    padding: var(--s-6);
+    margin-bottom: var(--s-4);
+  }
+  .stage--beige { background: var(--matte-beige); }
+  .stage__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+  .stage__row + .stage__row { margin-top: var(--s-4); }
+  .stage__cap {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--ink-60);
+    margin-bottom: var(--s-4); display: flex; justify-content: space-between;
+  }
+  .stage__cap strong { color: var(--charcoal); font-weight: 500; letter-spacing: 0.18em; }
+
+  /* — Buttons — */
+  .btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 12px 22px;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 180ms ease, color 180ms ease, border 180ms ease, transform 180ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1;
+  }
+  .btn--primary { background: var(--forest); color: var(--warm-white); }
+  .btn--primary:hover { background: var(--forest-700); }
+  .btn--primary:active { transform: translateY(1px); }
+
+  .btn--secondary { background: transparent; border-color: var(--charcoal); color: var(--charcoal); }
+  .btn--secondary:hover { background: var(--charcoal); color: var(--warm-white); }
+
+  .btn--tertiary { background: transparent; color: var(--charcoal); padding-left: 0; padding-right: 0; }
+  .btn--tertiary::after { content: '→'; transition: transform 180ms ease; }
+  .btn--tertiary:hover { color: var(--forest); }
+  .btn--tertiary:hover::after { transform: translateX(4px); }
+
+  .btn--ghost { background: var(--matte-beige); color: var(--charcoal); }
+  .btn--ghost:hover { background: var(--beige-300); }
+
+  .btn--gold { background: var(--gold); color: var(--charcoal); }
+  .btn--gold:hover { background: var(--gold-700); color: var(--warm-white); }
+
+  .btn--small { padding: 8px 14px; font-size: 12px; }
+  .btn--large { padding: 16px 28px; font-size: 14px; }
+
+  .btn[disabled] { background: var(--beige-50); color: var(--ink-40); border-color: var(--line); cursor: not-allowed; }
+  .btn[disabled]:hover { background: var(--beige-50); color: var(--ink-40); }
+
+  .btn-icon {
+    width: 14px; height: 14px; display: inline-block;
+  }
+
+  /* — Badges / chips — */
+  .badge {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .badge--default { background: var(--beige-50); color: var(--charcoal); border: 1px solid var(--line-strong); }
+  .badge--forest { background: var(--forest); color: var(--warm-white); }
+  .badge--success { background: #E8EFEC; color: var(--forest); }
+  .badge--warn { background: #F5EFDA; color: #826A25; }
+  .badge--danger { background: #F4E6E3; color: #8B3A30; }
+  .badge--outline { background: transparent; color: var(--charcoal); border: 1px solid var(--charcoal); }
+  .badge--gold {
+    background: transparent; color: var(--charcoal);
+    border: 1px solid var(--gold); padding-right: 14px;
+    position: relative;
+  }
+  .badge--gold::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* — Form — */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60);
+  }
+  .field input, .field select, .field textarea {
+    font-family: var(--font-sans); font-size: 14px;
+    padding: 12px 14px;
+    background: var(--warm-white);
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    color: var(--charcoal);
+    outline: none;
+    transition: border 180ms ease, box-shadow 180ms ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(45, 74, 62, 0.08);
+  }
+  .field input::placeholder { color: var(--ink-40); }
+  .field .help { font-size: 12px; color: var(--ink-60); }
+  .field.error input { border-color: #8B3A30; }
+  .field.error .help { color: #8B3A30; }
+
+  .check { display: inline-flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 14px; }
+  .check input { appearance: none; width: 16px; height: 16px; border: 1px solid var(--line-strong); background: var(--warm-white); position: relative; flex-shrink: 0; margin-top: 1px; }
+  .check input:checked { background: var(--forest); border-color: var(--forest); }
+  .check input:checked::after { content: ''; position: absolute; top: 2px; left: 5px; width: 4px; height: 8px; border: solid var(--warm-white); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .check input[type="radio"] { border-radius: 50%; }
+  .check input[type="radio"]:checked::after { top: 3px; left: 3px; width: 8px; height: 8px; border: 0; background: var(--warm-white); border-radius: 50%; transform: none; }
+
+  .switch { position: relative; width: 36px; height: 20px; background: var(--line-strong); border-radius: 999px; cursor: pointer; transition: background 180ms ease; }
+  .switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: var(--warm-white); border-radius: 50%; transition: left 180ms ease; box-shadow: var(--sh-1); }
+  .switch.on { background: var(--forest); }
+  .switch.on::after { left: 18px; }
+
+  /* — Cards (product) — */
+  .product {
+    background: var(--warm-white);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: box-shadow 220ms ease;
+  }
+  .product:hover { box-shadow: var(--sh-2); }
+  .product__media {
+    aspect-ratio: 4 / 3;
+    background:
+      repeating-linear-gradient(45deg, #DDD2C2 0 1px, transparent 1px 16px),
+      var(--matte-beige);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .product__media span {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60);
+    background: var(--warm-white);
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+  }
+  .product__media .corner {
+    position: absolute; top: var(--s-3); left: var(--s-3);
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--forest);
+  }
+  .product__body { padding: var(--s-5); flex-grow: 1; display: flex; flex-direction: column; gap: var(--s-2); }
+  .product__sku { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-60); }
+  .product__name { font-family: var(--font-serif); font-weight: 400; font-size: 22px; line-height: 1.2; margin: 0; }
+  .product__desc { font-size: 13px; color: var(--ink-60); margin: 0; }
+  .product__foot {
+    border-top: 1px solid var(--line);
+    padding: var(--s-3) var(--s-5);
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--font-mono); font-size: 11px; color: var(--ink-60);
+  }
+  .product__foot strong { color: var(--charcoal); font-family: var(--font-serif); font-size: 18px; font-weight: 400; font-variant-numeric: tabular-nums; }
+
+  /* — Stat card — */
+  .stat {
+    background: var(--warm-white);
+    border: 1px solid var(--line);
+    padding: var(--s-5);
+  }
+  .stat__label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-60); margin-bottom: var(--s-3); }
+  .stat__value { font-family: var(--font-serif); font-weight: 400; font-size: 44px; line-height: 1; margin: 0 0 var(--s-3); font-variant-numeric: tabular-nums; }
+  .stat__delta { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--forest); }
+  .stat__delta--down { color: #8B3A30; }
+  .stat__spark { height: 32px; margin-top: var(--s-3); }
+  .stat__spark path { fill: none; stroke: var(--forest); stroke-width: 1.5; }
+
+  /* — Nav bar — */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--s-3) var(--s-5);
+    background: var(--warm-white);
+    border: 1px solid var(--line);
+  }
+  .topbar__brand { display: flex; align-items: center; gap: 10px; }
+  .topbar__brand-glyph { width: 22px; height: 22px; border: 1.5px solid var(--charcoal); position: relative; }
+  .topbar__brand-glyph::before { content:''; position:absolute; top:2px; bottom:2px; left:50%; width:1.5px; background: var(--charcoal); transform: translateX(-50%); }
+  .topbar__brand-glyph::after  { content:''; position:absolute; left:2px; right:2px; top:50%; height:1.5px; background: var(--charcoal); transform: translateY(-50%); }
+  .topbar__brand-word { font-family: var(--font-serif); font-size: 18px; }
+  .topbar__brand-word em { font-style: italic; }
+  .topbar__nav { display: flex; gap: var(--s-5); }
+  .topbar__nav a {
+    font-family: var(--font-sans); font-size: 13px; color: var(--charcoal); text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+    transition: border 180ms ease;
+  }
+  .topbar__nav a.active { border-color: var(--forest); }
+  .topbar__nav a:hover { border-color: var(--charcoal); }
+  .topbar__cta { display: flex; align-items: center; gap: var(--s-3); }
+
+  /* — Table — */
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .table thead th {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60);
+    text-align: left; padding: 14px var(--s-4);
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--beige-50);
+    font-weight: 500;
+  }
+  .table tbody td {
+    padding: 14px var(--s-4);
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .table tbody tr:hover { background: var(--beige-50); }
+  .table .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+  .table .sku { font-family: var(--font-mono); color: var(--ink-60); }
+  .table .name { font-family: var(--font-serif); font-size: 16px; }
+
+  /* — Tab — */
+  .tabs {
+    display: flex; gap: var(--s-5);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs a {
+    text-decoration: none; color: var(--ink-60);
+    font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+    padding: 12px 2px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 180ms ease, border 180ms ease;
+  }
+  .tabs a.active { color: var(--charcoal); border-color: var(--forest); }
+  .tabs a:hover { color: var(--charcoal); }
+
+  /* — Quote callout — */
+  .pull {
+    background: var(--matte-beige);
+    padding: var(--s-7);
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: var(--s-5);
+  }
+  .pull__mark {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 64px; color: var(--gold); line-height: 0.6;
+  }
+  .pull blockquote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.35;
+    color: var(--charcoal);
+  }
+  .pull cite {
+    display: block;
+    margin-top: var(--s-4);
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+  }
+
+  /* — Modal preview — */
+  .modal-frame {
+    background: var(--matte-beige);
+    padding: var(--s-7);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal {
+    background: var(--warm-white);
+    width: 460px;
+    box-shadow: var(--sh-3);
+    border-radius: 2px;
+  }
+  .modal__head {
+    padding: var(--s-5);
+    border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .modal__title { font-family: var(--font-serif); font-weight: 400; font-size: 22px; margin: 0; }
+  .modal__close {
+    background: transparent; border: 0; cursor: pointer; font-family: var(--font-mono);
+    font-size: 16px; color: var(--ink-60);
+  }
+  .modal__body { padding: var(--s-5); font-size: 14px; color: var(--ink-60); line-height: 1.5; }
+  .modal__foot {
+    padding: var(--s-4) var(--s-5);
+    border-top: 1px solid var(--line);
+    display: flex; gap: var(--s-3); justify-content: flex-end;
+  }
+
+  /* — Toast — */
+  .toast {
+    background: var(--charcoal);
+    color: var(--warm-white);
+    padding: var(--s-3) var(--s-5);
+    border-radius: 2px;
+    display: inline-flex; align-items: center; gap: var(--s-3);
+    font-size: 13px;
+    box-shadow: var(--sh-2);
+  }
+  .toast .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .toast a { color: var(--gold-300); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html">← SR Fab Tech / Design System</a>
+    <div class="nav__crumb">05 · <span>Components</span></div>
+  </nav>
+
+  <main class="ds-page">
+    <header class="ds-page__head">
+      <div>
+        <div class="eyebrow">Chapter 05</div>
+        <h1 class="ds-page__title">Components.</h1>
+      </div>
+      <div class="ds-page__crumb">Inventory &nbsp;·&nbsp; <span>13 patterns</span></div>
+    </header>
+
+    <!-- Buttons -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">5.1 — Buttons</div>
+        <div>
+          <h2 class="ds-section__heading">Five variants, three sizes.</h2>
+          <p class="ds-section__desc">Forest carries primary action. Gold is reserved for premium tier upsells — one per view, maximum.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage__cap"><span>— Variants</span><strong>at default size</strong></div>
+        <div class="stage__row">
+          <button class="btn btn--primary">Request a quote</button>
+          <button class="btn btn--secondary">View catalog</button>
+          <button class="btn btn--ghost">Filter</button>
+          <button class="btn btn--gold">Heritage program</button>
+          <button class="btn btn--tertiary">Read the case study</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage__cap"><span>— Sizes</span><strong>small · default · large</strong></div>
+        <div class="stage__row">
+          <button class="btn btn--primary btn--small">Request quote</button>
+          <button class="btn btn--primary">Request quote</button>
+          <button class="btn btn--primary btn--large">Request quote</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage__cap"><span>— States</span><strong>hover · disabled · with icon</strong></div>
+        <div class="stage__row">
+          <button class="btn btn--primary" style="background: var(--forest-700);">Hover</button>
+          <button class="btn btn--primary" disabled>Disabled</button>
+          <button class="btn btn--secondary">
+            <svg class="btn-icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+            With icon
+          </button>
+          <button class="btn btn--primary">
+            Download spec
+            <svg class="btn-icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 2v8M3 7l4 4 4-4M2 12h10"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badges -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">5.2 — Status &amp; tier</div>
+        <div>
+          <h2 class="ds-section__heading">Badges name a state — never decorate.</h2>
+          <p class="ds-section__desc">Use the smallest, most specific label possible. "In production" is better than "Active".</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage__cap"><span>— Variants</span><strong>system</strong></div>
+        <div class="stage__row">
+          <span class="badge badge--default">SKU · B-12</span>
+          <span class="badge badge--forest">In production</span>
+          <span class="badge badge--success">✓ Delivered</span>
+          <span class="badge badge--warn">Awaiting approval</span>
+          <span class="badge badge--danger">Hold · QA</span>
+          <span class="badge badge--outline">Sample only</span>
+          <span class="badge badge--gold">Heritage tier</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forms -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">5.3 — Forms</div>
+        <div>
+          <h2 class="ds-section__heading">Quiet inputs. Loud only on focus.</h2>
+          <p class="ds-section__desc">Labels are mono caps for a typewriter rhythm; inputs are clean Inter. Focus ring is forest at 8% opacity.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5);">
+          <div class="field">
+            <label>Company name</label>
+            <input type="text" value="Hoshi Hospitality Group" />
+            <span class="help">Used on quotes and invoices.</span>
+          </div>
+          <div class="field">
+            <label>Account manager</label>
+            <select>
+              <option>Mei Tanaka</option>
+              <option>Daichi Sato</option>
+            </select>
+            <span class="help">Assigned at onboarding.</span>
+          </div>
+          <div class="field">
+            <label>Estimated monthly volume</label>
+            <input type="text" placeholder="e.g. 2,400 units" />
+          </div>
+          <div class="field error">
+            <label>Delivery postcode</label>
+            <input type="text" value="100-001" />
+            <span class="help">⚠ Outside our standard delivery zone.</span>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>Project brief</label>
+            <textarea rows="3" placeholder="Anything we should know about the program — service style, dietary mix, branding…"></textarea>
+          </div>
+        </div>
+        <div style="margin-top: var(--s-5); display: flex; align-items: center; gap: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--line);">
+          <label class="check"><input type="checkbox" checked /><span>Send me a PDF specification packet</span></label>
+          <label class="check"><input type="radio" name="r" checked /><span>Weekly</span></label>
+          <label class="check"><input type="radio" name="r" /><span>Monthly</span></label>
+          <div style="display: flex; align-items: center; gap: 10px; margin-left: auto;">
+            <span style="font-size: 13px; color: var(--ink-60);">Auto-renew</span>
+            <div class="switch on"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">5.4 — Product cards</div>
+        <div>
+          <h2 class="ds-section__heading">A frame for the object.</h2>
+          <p class="ds-section__desc">The bento itself is the hero. Type and metadata recede; the image breathes inside 4:3 with generous interior padding.</p>
+        </div>
+      </div>
+
+      <div class="stage" style="background: var(--matte-beige);">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5);">
+          <div class="product">
+            <div class="product__media">
+              <span>Image · 4:3</span>
+              <div class="corner">— New</div>
+            </div>
+            <div class="product__body">
+              <span class="product__sku">SKU · B-04 · 3-comp</span>
+              <h3 class="product__name">Tsubaki — Ash Lacquer</h3>
+              <p class="product__desc">Three-compartment lacquered ash, hand-finished with food-safe oil. MOQ 240.</p>
+            </div>
+            <div class="product__foot">
+              <span>From</span>
+              <strong>¥3,840 / unit</strong>
+            </div>
+          </div>
+
+          <div class="product">
+            <div class="product__media">
+              <span>Image · 4:3</span>
+              <div class="corner" style="color: var(--gold-700);">— Heritage</div>
+            </div>
+            <div class="product__body">
+              <span class="product__sku">SKU · H-01 · 5-comp</span>
+              <h3 class="product__name">Sōrin — Negoro</h3>
+              <p class="product__desc">Five-compartment Negoro lacquer, six-week curing. MOQ 60 by allocation.</p>
+            </div>
+            <div class="product__foot">
+              <span>From</span>
+              <strong>¥12,400 / unit</strong>
+            </div>
+          </div>
+
+          <div class="product">
+            <div class="product__media">
+              <span>Image · 4:3</span>
+              <div class="corner">— Volume</div>
+            </div>
+            <div class="product__body">
+              <span class="product__sku">SKU · B-12 · 4-comp</span>
+              <h3 class="product__name">Hinoki — Service</h3>
+              <p class="product__desc">Four-compartment hinoki, designed for daily turnover at scale. MOQ 1,200.</p>
+            </div>
+            <div class="product__foot">
+              <span>From</span>
+              <strong>¥1,980 / unit</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">5.5 — Metric cards</div>
+        <div>
+          <h2 class="ds-section__heading">Numbers do the talking.</h2>
+          <p class="ds-section__desc">For procurement dashboards. Serif numerals — tabular, generous — paired with mono labels and a single delta.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4);">
+          <div class="stat">
+            <div class="stat__label">— Open orders</div>
+            <p class="stat__value">42</p>
+            <span class="stat__delta">↑ 8 vs last week</span>
+            <svg class="stat__spark" viewBox="0 0 160 32" preserveAspectRatio="none">
+              <path d="M0,24 L20,20 L40,22 L60,16 L80,18 L100,12 L120,14 L140,8 L160,10" />
+            </svg>
+          </div>
+          <div class="stat">
+            <div class="stat__label">— Units shipped</div>
+            <p class="stat__value">12,840</p>
+            <span class="stat__delta">↑ 4.2%</span>
+            <svg class="stat__spark" viewBox="0 0 160 32" preserveAspectRatio="none">
+              <path d="M0,20 L20,22 L40,18 L60,20 L80,14 L100,16 L120,10 L140,12 L160,6" />
+            </svg>
+          </div>
+          <div class="stat">
+            <div class="stat__label">— On-time rate</div>
+            <p class="stat__value">99.4<span style="font-size: 24px; color: var(--ink-60);">%</span></p>
+            <span class="stat__delta stat__delta--down">↓ 0.2% vs target</span>
+            <svg class="stat__spark" viewBox="0 0 160 32" preserveAspectRatio="none" style="stroke: #8B3A30;">
+              <path d="M0,10 L20,8 L40,12 L60,10 L80,14 L100,12 L120,16 L140,14 L160,18" />
+            </svg>
+          </div>
+          <div class="stat">
+            <div class="stat__label">— Defect rate</div>
+            <p class="stat__value">0.02<span style="font-size: 24px; color: var(--ink-60);">%</span></p>
+            <span class="stat__delta">— at target</span>
+            <svg class="stat__spark" viewBox="0 0 160 32" preserveAspectRatio="none">
+              <path d="M0,16 L20,15 L40,17 L60,16 L80,15 L100,16 L120,15 L140,17 L160,16" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">5.6 — Navigation</div>
+        <div>
+          <h2 class="ds-section__heading">A single horizontal bar. A wordmark, six links, one CTA.</h2>
+          <p class="ds-section__desc">Never more than seven primary links. The active state is a 1-pixel forest underline — quiet, deliberate.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="topbar">
+          <div class="topbar__brand">
+            <div class="topbar__brand-glyph"></div>
+            <div class="topbar__brand-word">SR <em>Fab Tech</em></div>
+          </div>
+          <div class="topbar__nav">
+            <a href="#">Catalog</a>
+            <a href="#" class="active">Heritage</a>
+            <a href="#">Programs</a>
+            <a href="#">Capacity</a>
+            <a href="#">Journal</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="topbar__cta">
+            <button class="btn btn--tertiary">Sign in</button>
+            <button class="btn btn--primary btn--small">Request quote</button>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--s-5);">
+          <div class="tabs">
+            <a href="#" class="active">Specification</a>
+            <a href="#">Finishes</a>
+            <a href="#">Capacity &amp; lead time</a>
+            <a href="#">Care &amp; longevity</a>
+            <a href="#">Provenance</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">5.7 — Tables</div>
+        <div>
+          <h2 class="ds-section__heading">Data is set, not styled.</h2>
+          <p class="ds-section__desc">Quiet hairlines, mono headers, tabular numerals throughout. Hover lifts the row to beige-50.</p>
+        </div>
+      </div>
+
+      <div class="stage" style="padding: 0;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Item</th>
+              <th>Compartments</th>
+              <th>Finish</th>
+              <th style="text-align: right;">MOQ</th>
+              <th style="text-align: right;">Unit price</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="sku">B-04</td>
+              <td class="name">Tsubaki — Ash</td>
+              <td>3</td>
+              <td>Hand-oiled</td>
+              <td class="num">240</td>
+              <td class="num">¥3,840</td>
+              <td><span class="badge badge--success">✓ In stock</span></td>
+            </tr>
+            <tr>
+              <td class="sku">B-12</td>
+              <td class="name">Hinoki — Service</td>
+              <td>4</td>
+              <td>Untreated</td>
+              <td class="num">1,200</td>
+              <td class="num">¥1,980</td>
+              <td><span class="badge badge--forest">In production</span></td>
+            </tr>
+            <tr>
+              <td class="sku">H-01</td>
+              <td class="name">Sōrin — Negoro</td>
+              <td>5</td>
+              <td>Negoro lacquer</td>
+              <td class="num">60</td>
+              <td class="num">¥12,400</td>
+              <td><span class="badge badge--gold">Heritage</span></td>
+            </tr>
+            <tr>
+              <td class="sku">B-22</td>
+              <td class="name">Maki — Walnut</td>
+              <td>2</td>
+              <td>Beeswax</td>
+              <td class="num">320</td>
+              <td class="num">¥4,620</td>
+              <td><span class="badge badge--warn">Awaiting QA</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pull quote, modal, toast -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">5.8 — Editorial &amp; overlays</div>
+        <div>
+          <h2 class="ds-section__heading">Pull quotes, modals, toasts.</h2>
+          <p class="ds-section__desc">Treat editorial moments differently than UI. The pull quote uses italic Playfair on beige; overlays are crisp white on a 32px shadow.</p>
+        </div>
+      </div>
+
+      <div class="stage" style="padding: 0; background: transparent; border: 0;">
+        <div class="pull">
+          <div class="pull__mark">“</div>
+          <div>
+            <blockquote>
+              We measure success in service hours, not units. A bento should outlast the meal that fills it — and very often the kitchen that orders it.
+            </blockquote>
+            <cite>— Yuto Mori, Founder &amp; Master Craftsman</cite>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-4); margin-top: var(--s-4);">
+        <div class="modal-frame">
+          <div class="modal">
+            <div class="modal__head">
+              <h3 class="modal__title">Add B-12 to your sample request</h3>
+              <button class="modal__close">×</button>
+            </div>
+            <div class="modal__body">
+              Samples ship within 5 business days at no cost for accounts above ¥1M in projected annual volume.
+            </div>
+            <div class="modal__foot">
+              <button class="btn btn--tertiary">Maybe later</button>
+              <button class="btn btn--primary btn--small">Add to request</button>
+            </div>
+          </div>
+        </div>
+        <div class="stage" style="display: flex; align-items: center; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: var(--s-3); align-items: center;">
+            <div class="toast">
+              <span class="dot"></span>
+              Quote #4821 sent to procurement.
+              <a href="#">View</a>
+            </div>
+            <div class="toast" style="background: var(--forest);">
+              <span class="dot" style="background: var(--warm-white);"></span>
+              Sample request submitted.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

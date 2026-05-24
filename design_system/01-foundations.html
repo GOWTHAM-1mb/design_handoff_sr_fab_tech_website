@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>01 — Foundations · SR Fab Tech</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(249, 246, 241, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px var(--s-8);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .nav a { color: var(--charcoal); text-decoration: none; }
+  .nav a:hover { color: var(--forest); }
+  .nav__crumb span { color: var(--ink-60); }
+
+  /* Manifesto-style intro */
+  .manifesto {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-7);
+    align-items: end;
+    margin-bottom: var(--s-9);
+  }
+  .manifesto__l { padding-right: var(--s-5); }
+  .manifesto__l .eyebrow { margin-bottom: var(--s-4); display: block; }
+  .manifesto__l p { font-size: 14px; color: var(--ink-60); line-height: 1.6; max-width: 36ch; }
+  .manifesto__r h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.012em;
+    margin: 0;
+  }
+  .manifesto__r h2 em { font-style: italic; color: var(--forest); }
+
+  /* Principles */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .principle {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: var(--s-6) var(--s-5) var(--s-6);
+    display: flex; flex-direction: column; gap: var(--s-4);
+    min-height: 280px;
+  }
+  .principle .num {
+    font-family: var(--font-serif);
+    font-size: 56px; font-weight: 400; line-height: 1;
+    color: var(--gold-700);
+  }
+  .principle h3 {
+    font-family: var(--font-serif);
+    font-weight: 400; font-size: 24px;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .principle p { font-size: 14px; color: var(--ink-60); margin: 0; line-height: 1.55; }
+  .principle .tag {
+    margin-top: auto;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--charcoal);
+  }
+
+  /* Voice — do/don't */
+  .voice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .voice__col {
+    background: var(--warm-white);
+    padding: var(--s-6);
+  }
+  .voice__col h4 {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; margin: 0 0 var(--s-4);
+  }
+  .voice__col.do h4 { color: var(--forest); }
+  .voice__col.dont h4 { color: #8B3A30; }
+  .voice__col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-4); }
+  .voice__col li {
+    font-family: var(--font-serif); font-weight: 400; font-size: 20px; line-height: 1.35;
+    padding-left: var(--s-4);
+    border-left: 1px solid var(--line);
+    color: var(--charcoal);
+  }
+  .voice__col li small {
+    display: block;
+    font-family: var(--font-sans); font-style: normal;
+    font-size: 12px; color: var(--ink-60); margin-top: 6px;
+    letter-spacing: 0;
+  }
+  .voice__col.dont li { color: var(--ink-60); text-decoration: line-through; text-decoration-color: rgba(139,58,48,0.4); text-decoration-thickness: 1px; }
+  .voice__col.dont li small { text-decoration: none; }
+
+  /* Lexicon */
+  .lex {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .lex > div {
+    padding: var(--s-4) var(--s-4);
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--charcoal);
+  }
+  .lex .lex__h {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60); font-weight: 500;
+  }
+  .lex .lex__use { color: var(--forest); }
+  .lex .lex__avoid { color: var(--ink-60); text-decoration: line-through; text-decoration-color: rgba(139,58,48,0.4); }
+
+  /* Audience */
+  .audience {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-5);
+  }
+  .audience__card {
+    background: var(--matte-beige);
+    padding: var(--s-6);
+    display: flex; flex-direction: column; gap: var(--s-3);
+  }
+  .audience__card .role-tag {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--forest);
+  }
+  .audience__card h3 { font-family: var(--font-serif); font-weight: 400; font-size: 28px; margin: 0; line-height: 1.15; }
+  .audience__card .quote { font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--charcoal); margin: 0; line-height: 1.45; }
+  .audience__card .needs { font-size: 13px; color: var(--ink-60); margin: 0; line-height: 1.5; }
+  .audience__card .needs strong { color: var(--charcoal); font-weight: 500; }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html">← SR Fab Tech / Design System</a>
+    <div class="nav__crumb">01 · <span>Foundations</span></div>
+  </nav>
+
+  <main class="ds-page">
+    <header class="ds-page__head">
+      <div>
+        <div class="eyebrow">Chapter 01</div>
+        <h1 class="ds-page__title">Foundations.</h1>
+      </div>
+      <div class="ds-page__crumb">Principles · Voice · Audience</div>
+    </header>
+
+    <!-- Manifesto -->
+    <section class="manifesto">
+      <div class="manifesto__l">
+        <span class="eyebrow">— What we are</span>
+        <p>SR Fab Tech is a manufacturer — not a brand. Our craftspeople produce bento systems for hospitality groups, premium airlines, and corporate dining programs across Asia and Europe. The design system supports that work: every interface and document should feel like the inside of a quiet, well-run workshop.</p>
+      </div>
+      <div class="manifesto__r">
+        <h2>We make the box,<br />not the <em>marketing</em>.</h2>
+      </div>
+    </section>
+
+    <!-- Principles -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">1.1 — Principles</div>
+        <div>
+          <h2 class="ds-section__heading">Four rules. Memorise them.</h2>
+          <p class="ds-section__desc">Every design decision returns to one of these. When in doubt, choose less.</p>
+        </div>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <div class="num">01</div>
+          <h3>Restraint over decoration.</h3>
+          <p>Every line, color, and weight earns its place. We design in repose, not for attention.</p>
+          <div class="tag">— Quietude</div>
+        </div>
+        <div class="principle">
+          <div class="num">02</div>
+          <h3>The product is the hero.</h3>
+          <p>The object — wood, lacquer, contents — leads every composition. Type and chrome serve it.</p>
+          <div class="tag">— Composition</div>
+        </div>
+        <div class="principle">
+          <div class="num">03</div>
+          <h3>Measured, never marketing.</h3>
+          <p>Specifications, provenance, lead time. We tell partners what is true, in plain language.</p>
+          <div class="tag">— Voice</div>
+        </div>
+        <div class="principle">
+          <div class="num">04</div>
+          <h3>Built for the procurement desk.</h3>
+          <p>Information density and clarity outrank delight. Our reader is signing a PO, not browsing.</p>
+          <div class="tag">— Intent</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audience -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">1.2 — Audience</div>
+        <div>
+          <h2 class="ds-section__heading">Who we design for.</h2>
+          <p class="ds-section__desc">Three roles, one common temperament — professional, deliberate, time-poor.</p>
+        </div>
+      </div>
+
+      <div class="audience">
+        <div class="audience__card">
+          <span class="role-tag">— Hospitality director</span>
+          <h3>Mei, F&amp;B group</h3>
+          <p class="quote">“I need 1,200 boxes a month, photographed for the brand book, and on time.”</p>
+          <p class="needs"><strong>Cares about:</strong> consistency across properties, finish longevity, brand-safe imagery.</p>
+        </div>
+        <div class="audience__card">
+          <span class="role-tag">— Procurement lead</span>
+          <h3>Daichi, airline catering</h3>
+          <p class="quote">“Give me the spec sheet, the MOQ, and the lead time. In writing.”</p>
+          <p class="needs"><strong>Cares about:</strong> tolerances, traceability, contract terms, on-time rate.</p>
+        </div>
+        <div class="audience__card">
+          <span class="role-tag">— Chef de cuisine</span>
+          <h3>Hana, corporate dining</h3>
+          <p class="quote">“The compartment dimensions decide the menu. Show me the inside.”</p>
+          <p class="needs"><strong>Cares about:</strong> internal dims, food contact safety, dishwasher cycles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voice -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">1.3 — Voice</div>
+        <div>
+          <h2 class="ds-section__heading">Speak as a maker, not a marketer.</h2>
+          <p class="ds-section__desc">Plain, declarative, never hyped. The serif italic provides the only flourish.</p>
+        </div>
+      </div>
+
+      <div class="voice">
+        <div class="voice__col do">
+          <h4>— Do write</h4>
+          <ul>
+            <li>Lacquered ash. Six-week curing.
+              <small>State the material and the time it takes. The fact is the appeal.</small></li>
+            <li>MOQ 240 units. Lead time 14 days.
+              <small>Procurement reads first. Lead with the constraint.</small></li>
+            <li>We make the box.
+              <small>Short, declarative, present tense.</small></li>
+            <li>Inspected by hand before shipment.
+              <small>Specific verbs. Concrete actions.</small></li>
+          </ul>
+        </div>
+        <div class="voice__col dont">
+          <h4>— Don't write</h4>
+          <ul>
+            <li>Unleash your culinary potential ✨
+              <small>No verbs of empowerment. No emoji.</small></li>
+            <li>Revolutionary bento innovation
+              <small>Avoid "revolutionary", "innovation", "solution", "experience".</small></li>
+            <li>Best-in-class quality, guaranteed!
+              <small>Claims without numbers. Exclamation marks.</small></li>
+            <li>Crafted with passion in our boutique workshop
+              <small>Sentimentality. Adjective stacking.</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lexicon -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">1.4 — Lexicon</div>
+        <div>
+          <h2 class="ds-section__heading">Words we use, and the ones we don't.</h2>
+          <p class="ds-section__desc">Use the left column verbatim across product, marketing, and documentation. Strike the right.</p>
+        </div>
+      </div>
+
+      <div class="lex">
+        <div class="lex__h">Concept</div>
+        <div class="lex__h">Say</div>
+        <div class="lex__h">Don't say</div>
+
+        <div>Company</div>
+        <div class="lex__use">A manufacturer of bento systems</div>
+        <div class="lex__avoid">A bento startup / a brand</div>
+
+        <div>People</div>
+        <div class="lex__use">Craftspeople, the workshop</div>
+        <div class="lex__avoid">Artisans, the team</div>
+
+        <div>Customer</div>
+        <div class="lex__use">Partner, account, program</div>
+        <div class="lex__avoid">Client, user, customer journey</div>
+
+        <div>Product</div>
+        <div class="lex__use">Bento system, vessel, compartment box</div>
+        <div class="lex__avoid">Lunchbox, container, SKU (in marketing)</div>
+
+        <div>Quality</div>
+        <div class="lex__use">Inspected, finished, cured</div>
+        <div class="lex__avoid">Premium, luxury, world-class</div>
+
+        <div>Process</div>
+        <div class="lex__use">Made to order over 14 days</div>
+        <div class="lex__avoid">Crafted with care over weeks</div>
+
+        <div>Pricing</div>
+        <div class="lex__use">¥3,840 / unit at MOQ 240</div>
+        <div class="lex__avoid">Investment, value tier</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

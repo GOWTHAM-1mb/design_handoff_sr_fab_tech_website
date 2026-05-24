@@ -1,0 +1,145 @@
+/* SR Fab Tech — Design tokens
+   ---------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* — Color — */
+  --warm-white:   #F9F6F1;
+  --matte-beige:  #E8E0D5;
+  --forest:       #2D4A3E;
+  --charcoal:     #2C2C2C;
+  --gold:         #C9A84C;
+
+  /* Supporting neutrals (derived) */
+  --beige-50:     #F4EFE6;
+  --beige-200:    #DDD2C2;
+  --beige-300:    #C9BBA8;
+  --ink-60:       #6F6F6F;
+  --ink-40:       #9A9A9A;
+  --ink-20:       #C9C9C9;
+  --line:         #E2DBD0;
+  --line-strong:  #C9BFB0;
+
+  --forest-700:   #213A30;
+  --forest-500:   #2D4A3E;
+  --forest-300:   #5B7A6E;
+  --gold-700:     #A88A35;
+  --gold-300:     #DEC57F;
+
+  /* — Type — */
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-mono:  'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+  /* — Spacing scale (4px base) — */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* — Radii — */
+  --r-0: 0;
+  --r-1: 2px;
+  --r-2: 4px;
+  --r-3: 8px;
+  --r-full: 999px;
+
+  /* — Shadows (restrained) — */
+  --sh-1: 0 1px 2px rgba(44, 44, 44, 0.04), 0 1px 1px rgba(44, 44, 44, 0.03);
+  --sh-2: 0 4px 12px rgba(44, 44, 44, 0.06), 0 1px 2px rgba(44, 44, 44, 0.04);
+  --sh-3: 0 12px 32px rgba(44, 44, 44, 0.10), 0 2px 4px rgba(44, 44, 44, 0.04);
+}
+
+/* — Base — */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--warm-white);
+  color: var(--charcoal);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* — Utility classes used across system pages — */
+.mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-60); }
+.serif { font-family: var(--font-serif); }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+.hairline { border: 0; height: 1px; background: var(--line); margin: 0; }
+
+/* Page chrome shared between system pages */
+.ds-page {
+  min-height: 100vh;
+  padding: var(--s-9) var(--s-8) var(--s-9);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.ds-page__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: var(--s-6);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s-8);
+}
+.ds-page__title {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.ds-page__crumb {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+.ds-page__crumb span { color: var(--charcoal); }
+
+.ds-section { margin-bottom: var(--s-9); }
+.ds-section__head {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--s-6);
+  padding-bottom: var(--s-5);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s-6);
+}
+.ds-section__num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+.ds-section__heading {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0 0 var(--s-2);
+  letter-spacing: -0.005em;
+}
+.ds-section__desc {
+  font-size: 14px;
+  color: var(--ink-60);
+  max-width: 56ch;
+  margin: 0;
+}

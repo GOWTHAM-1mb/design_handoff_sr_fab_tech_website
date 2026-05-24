@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SR Fab Tech — Design System</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  body { background: var(--warm-white); }
+
+  .cover {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  /* — Left: editorial intro — */
+  .cover__left {
+    padding: var(--s-9) var(--s-8) var(--s-8);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--line);
+  }
+  .brandmark {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .brandmark__glyph {
+    width: 28px; height: 28px;
+    border: 1.5px solid var(--charcoal);
+    position: relative;
+  }
+  .brandmark__glyph::before,
+  .brandmark__glyph::after {
+    content: '';
+    position: absolute;
+    background: var(--charcoal);
+  }
+  .brandmark__glyph::before { left: 50%; top: 3px; bottom: 3px; width: 1.5px; transform: translateX(-50%); }
+  .brandmark__glyph::after  { top: 50%; left: 3px; right: 3px; height: 1.5px; transform: translateY(-50%); }
+  .brandmark__word {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    letter-spacing: 0.01em;
+  }
+  .brandmark__word em { font-style: italic; font-weight: 500; }
+
+  .cover__meta {
+    display: flex;
+    gap: var(--s-6);
+    margin-top: var(--s-6);
+  }
+  .cover__meta div span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    margin-bottom: 4px;
+  }
+  .cover__meta div strong {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--charcoal);
+  }
+
+  .cover__title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(64px, 8vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: var(--s-8) 0 var(--s-5);
+  }
+  .cover__title em {
+    font-style: italic;
+    color: var(--forest);
+  }
+  .cover__lede {
+    font-size: 17px;
+    color: var(--ink-60);
+    max-width: 46ch;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .cover__foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--s-5);
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--line);
+  }
+  .cover__foot div span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .cover__foot div p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--charcoal);
+    line-height: 1.5;
+  }
+
+  /* — Right: index of system — */
+  .cover__right {
+    background: var(--matte-beige);
+    padding: var(--s-9) var(--s-8) var(--s-8);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .cover__right::before {
+    content: '';
+    position: absolute;
+    top: var(--s-9);
+    right: var(--s-8);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.9;
+  }
+  .index {
+    margin-top: var(--s-8);
+  }
+  .index__label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: var(--s-5);
+  }
+  .index__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .index__list li {
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .index__list a {
+    display: grid;
+    grid-template-columns: 40px 1fr 100px auto;
+    align-items: baseline;
+    gap: var(--s-4);
+    padding: var(--s-5) 0;
+    text-decoration: none;
+    color: var(--charcoal);
+    transition: padding-left 220ms ease, color 220ms ease;
+  }
+  .index__list a:hover {
+    padding-left: var(--s-3);
+    color: var(--forest);
+  }
+  .index__list a:hover .index__chev { transform: translateX(4px); }
+  .index__num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-60);
+  }
+  .index__name {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .index__meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+  }
+  .index__chev {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    transition: transform 220ms ease;
+  }
+
+  .cover__sig {
+    margin-top: auto;
+    padding-top: var(--s-6);
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+  }
+  .cover__sig p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--forest);
+    max-width: 32ch;
+  }
+  .cover__sig small {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+  }
+
+  @media (max-width: 960px) {
+    .cover { grid-template-columns: 1fr; }
+    .cover__left, .cover__right { padding: var(--s-7) var(--s-5); }
+    .cover__left { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+  <main class="cover">
+    <section class="cover__left">
+      <div>
+        <div class="brandmark">
+          <div class="brandmark__glyph" aria-hidden="true"></div>
+          <div class="brandmark__word">SR <em>Fab Tech</em></div>
+        </div>
+        <div class="cover__meta">
+          <div><span>Volume</span><strong>01</strong></div>
+          <div><span>Edition</span><strong>2026 · Spring</strong></div>
+          <div><span>Status</span><strong>Working draft</strong></div>
+        </div>
+
+        <h1 class="cover__title">A system <em>for craft</em> at scale.</h1>
+        <p class="cover__lede">
+          The visual language of SR Fab Tech — type, color, materials, and components
+          for a manufacturer of premium bento at industrial volume. Built for
+          procurement teams, hospitality directors, and culinary partners.
+        </p>
+      </div>
+
+      <div class="cover__foot">
+        <div>
+          <span>Principle 01</span>
+          <p>Restraint over decoration. Every line earns its place.</p>
+        </div>
+        <div>
+          <span>Principle 02</span>
+          <p>The product is the hero. Composition supports it.</p>
+        </div>
+        <div>
+          <span>Principle 03</span>
+          <p>Modern Japanese in posture, B2B in intent.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="cover__right">
+      <div class="brandmark" style="opacity: 0.0;">.</div>
+
+      <div class="index">
+        <div class="index__label">— Index of the system</div>
+        <ul class="index__list">
+          <li><a href="01-foundations.html">
+            <span class="index__num">01</span>
+            <span class="index__name">Foundations</span>
+            <span class="index__meta">Voice · Grid</span>
+            <span class="index__chev">→</span>
+          </a></li>
+          <li><a href="02-typography.html">
+            <span class="index__num">02</span>
+            <span class="index__name">Typography</span>
+            <span class="index__meta">Playfair · Inter</span>
+            <span class="index__chev">→</span>
+          </a></li>
+          <li><a href="03-color.html">
+            <span class="index__num">03</span>
+            <span class="index__name">Color &amp; Material</span>
+            <span class="index__meta">5 + supporting</span>
+            <span class="index__chev">→</span>
+          </a></li>
+          <li><a href="04-spacing.html">
+            <span class="index__num">04</span>
+            <span class="index__name">Spacing &amp; Shape</span>
+            <span class="index__meta">Scale · Radii · Shadow</span>
+            <span class="index__chev">→</span>
+          </a></li>
+          <li><a href="05-components.html">
+            <span class="index__num">05</span>
+            <span class="index__name">Components</span>
+            <span class="index__meta">Buttons · Forms · Cards</span>
+            <span class="index__chev">→</span>
+          </a></li>
+          <li><a href="06-brand.html">
+            <span class="index__num">06</span>
+            <span class="index__name">Brand expression</span>
+            <span class="index__meta">Logo · Voice · Layout</span>
+            <span class="index__chev">→</span>
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="cover__sig">
+        <p>“The finest bento are assembled, not produced.”</p>
+        <small>— Maker's note, 2026</small>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

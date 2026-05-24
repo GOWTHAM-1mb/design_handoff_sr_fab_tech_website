@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//d//**)",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('package.json'\\)\\)\")",
+      "Bash(node -e \"console.log\\('OK'\\)\")",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npx next *)",
+      "Bash(echo \"started pid $!\")",
+      "Bash(curl -sS -o NUL -w \"/                  → %{http_code}\\\\n\" http://localhost:3210/)",
+      "Bash(curl -sS -o NUL -w \"/products          → %{http_code}\\\\n\" http://localhost:3210/products)",
+      "Bash(curl -sS -o NUL -w \"/for-brands        → %{http_code}\\\\n\" http://localhost:3210/for-brands)",
+      "Bash(curl -sS http://localhost:3213/about)",
+      "Bash(grep -o -E 'Sundar.{0,30}|Karthik.{0,30}|Meera.{0,30}')",
+      "Bash(kill %1)",
+      "Bash(wait)",
+      "Bash(Get-ChildItem -Path \"D:\\\\design_handoff_sr_fab_tech_website\" -Force)",
+      "Bash(mkdir -p public/images/hero public/images/products public/images/team public/images/marketing public/images/for-brands)",
+      "Bash(touch public/images/hero/.gitkeep public/images/products/.gitkeep public/images/team/.gitkeep public/images/marketing/.gitkeep public/images/for-brands/.gitkeep)"
+    ]
+  }
+}

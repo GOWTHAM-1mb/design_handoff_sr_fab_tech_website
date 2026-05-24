@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Products — SR Fab Tech</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  body { background: var(--warm-white); }
+
+  /* ——————————————————————————————————————
+     Sticky navigation (shared)
+     —————————————————————————————————————— */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(249, 246, 241, 0.88);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px var(--s-7);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--s-6);
+  }
+  .nav__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .nav__glyph { width: 24px; height: 24px; border: 1.5px solid var(--charcoal); position: relative; }
+  .nav__glyph::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 50%; width: 1.5px; background: var(--charcoal); transform: translateX(-50%); }
+  .nav__glyph::after  { content: ''; position: absolute; left: 3px; right: 3px; top: 50%; height: 1.5px; background: var(--charcoal); transform: translateY(-50%); }
+  .nav__word { font-family: var(--font-serif); font-size: 20px; letter-spacing: 0.005em; }
+  .nav__word em { font-style: italic; font-weight: 500; }
+
+  .nav__links { justify-self: center; display: flex; gap: var(--s-6); }
+  .nav__links a {
+    font-family: var(--font-sans); font-weight: 500; font-size: 13px;
+    color: var(--charcoal); text-decoration: none; letter-spacing: 0.01em;
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease, color 200ms ease;
+  }
+  .nav__links a:hover { border-bottom-color: var(--charcoal); }
+  .nav__links a.active { border-bottom-color: var(--forest); }
+
+  .nav__cta-wrap { justify-self: end; display: flex; align-items: center; gap: var(--s-4); }
+  .nav__sign { font-family: var(--font-sans); font-size: 13px; color: var(--charcoal); text-decoration: none; font-weight: 500; }
+  .nav__sign:hover { color: var(--forest); }
+  .nav__cta {
+    font-family: var(--font-sans); font-weight: 500; font-size: 13px;
+    letter-spacing: 0.02em;
+    background: var(--gold); color: var(--charcoal);
+    border: 1px solid var(--gold-700); border-radius: 2px;
+    padding: 11px 20px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+    text-decoration: none; line-height: 1;
+  }
+  .nav__cta:hover { background: var(--gold-700); color: var(--warm-white); }
+  .nav__cta svg { width: 12px; height: 12px; }
+
+  /* ——————————————————————————————————————
+     Page header — editorial title
+     —————————————————————————————————————— */
+  .header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--s-8) var(--s-7) var(--s-7);
+  }
+  .header__crumb {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: var(--s-5);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: var(--s-8);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60);
+  }
+  .header__crumb strong { color: var(--charcoal); font-weight: 500; }
+  .header__crumb .pages { display: flex; gap: var(--s-4); }
+  .header__crumb .pages a { color: var(--ink-60); text-decoration: none; }
+  .header__crumb .pages a:hover { color: var(--charcoal); }
+  .header__crumb .pages a.on { color: var(--charcoal); }
+  .header__crumb .pages a.on::before { content:'— '; }
+
+  .header__grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-7);
+    align-items: end;
+  }
+  .header__eyebrow {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--forest);
+    margin-bottom: var(--s-4);
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .header__eyebrow::before { content:''; width: 28px; height: 1px; background: var(--forest); }
+  .header__title {
+    font-family: var(--font-serif); font-weight: 400;
+    font-size: clamp(48px, 5.4vw, 88px);
+    line-height: 1.0;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .header__title em { font-style: italic; color: var(--forest); }
+  .header__desc {
+    font-size: 16px; line-height: 1.6; color: var(--ink-60);
+    margin: 0; max-width: 50ch;
+    padding-bottom: 8px;
+  }
+  .header__desc strong { color: var(--charcoal); font-weight: 500; }
+
+  /* ——————————————————————————————————————
+     Filter / catalog meta strip
+     —————————————————————————————————————— */
+  .strip {
+    max-width: 1440px; margin: 0 auto;
+    padding: 0 var(--s-7) var(--s-5);
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: var(--s-7);
+  }
+  .strip__count {
+    font-family: var(--font-serif); font-size: 22px;
+  }
+  .strip__count span { color: var(--ink-60); font-size: 14px; font-family: var(--font-sans); margin-left: 8px; }
+  .strip__tags { display: flex; gap: var(--s-3); }
+  .chip {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; padding: 8px 14px;
+    border: 1px solid var(--line-strong); color: var(--charcoal);
+    background: var(--warm-white);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 180ms ease, color 180ms ease, border 180ms ease;
+  }
+  .chip:hover { background: var(--matte-beige); }
+  .chip.on { background: var(--charcoal); color: var(--warm-white); border-color: var(--charcoal); }
+
+  /* ——————————————————————————————————————
+     Product grid
+     —————————————————————————————————————— */
+  .grid-wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--s-7) var(--s-8); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-5);
+  }
+
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: box-shadow 240ms ease, transform 240ms ease;
+  }
+  .card:hover { box-shadow: var(--sh-2); }
+  .card:hover .card__media span.preview { transform: scale(0.98); }
+  .card:hover .card__arrow { transform: translateX(4px); }
+
+  .card__media {
+    aspect-ratio: 4 / 5;
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(45, 74, 62, 0.05) 0 1px, transparent 1px 18px),
+      var(--matte-beige);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .card__media::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 38%, rgba(249,246,241,0.4), rgba(232,224,213,0) 60%);
+    pointer-events: none;
+  }
+  .card__media span.preview {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink-60);
+    background: var(--warm-white);
+    padding: 8px 12px; border: 1px solid var(--line);
+    position: relative; z-index: 1;
+    transition: transform 320ms ease;
+  }
+  .card__corner-tl, .card__corner-br {
+    position: absolute;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .card__corner-tl { top: 14px; left: 14px; color: var(--forest); }
+  .card__corner-br { bottom: 14px; right: 14px; color: var(--ink-60); }
+
+  /* Geometric product silhouette behind the placeholder card */
+  .silhouette {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.25;
+  }
+  .silhouette svg { width: 60%; height: 60%; }
+
+  .card__body {
+    padding: var(--s-5);
+    display: flex; flex-direction: column; gap: var(--s-3);
+    flex-grow: 1;
+  }
+  .card__sku {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60);
+    display: flex; justify-content: space-between;
+  }
+  .card__sku strong { color: var(--charcoal); font-weight: 500; }
+  .card__name {
+    font-family: var(--font-serif); font-weight: 400; font-size: 28px;
+    line-height: 1.12; letter-spacing: -0.005em;
+    margin: 0;
+  }
+  .card__name em { font-style: italic; color: var(--forest); }
+  .card__desc { font-size: 13px; color: var(--ink-60); line-height: 1.55; margin: 0; max-width: 38ch; }
+
+  .card__specs {
+    margin-top: var(--s-2);
+    padding-top: var(--s-3);
+    border-top: 1px dashed var(--line);
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+  }
+  .card__spec span {
+    display: block;
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60); margin-bottom: 4px;
+  }
+  .card__spec strong {
+    font-family: var(--font-serif); font-weight: 400; font-size: 16px;
+    color: var(--charcoal); font-variant-numeric: tabular-nums;
+  }
+
+  .card__foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--s-3) var(--s-5);
+    border-top: 1px solid var(--line);
+    background: var(--warm-white);
+  }
+  .tag--sample {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; font-weight: 500;
+    background: #E8EFEC; color: var(--forest);
+    padding: 8px 12px; border-radius: 999px;
+    border: 1px solid rgba(45, 74, 62, 0.16);
+    cursor: pointer;
+    transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .tag--sample::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--forest);
+  }
+  .tag--sample:hover { background: var(--forest); color: var(--warm-white); }
+  .tag--sample:hover::before { background: var(--gold); }
+
+  .card__detail {
+    font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+    color: var(--charcoal); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .card__detail .card__arrow { transition: transform 200ms ease; }
+
+  /* ——————————————————————————————————————
+     Customization callout
+     —————————————————————————————————————— */
+  .customize {
+    background: var(--matte-beige);
+    padding: var(--s-9) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .customize__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--s-7);
+  }
+  .customize__head {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-7);
+    align-items: end;
+    padding-bottom: var(--s-7);
+    border-bottom: 1px solid var(--line-strong);
+    margin-bottom: var(--s-7);
+  }
+  .customize__eyebrow {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--forest);
+    margin-bottom: var(--s-4);
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .customize__eyebrow::before { content:''; width: 28px; height: 1px; background: var(--forest); }
+  .customize__title {
+    font-family: var(--font-serif); font-weight: 400;
+    font-size: clamp(40px, 5vw, 76px);
+    line-height: 1.02; letter-spacing: -0.012em;
+    margin: 0;
+  }
+  .customize__title em { font-style: italic; color: var(--forest); }
+  .customize__lede {
+    font-size: 16px; line-height: 1.6; color: var(--ink-60);
+    margin: 0; max-width: 48ch; padding-bottom: 6px;
+  }
+
+  .features {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .feature {
+    padding: var(--s-7) var(--s-5) var(--s-5) 0;
+    display: flex; flex-direction: column; gap: var(--s-4);
+    border-right: 1px solid var(--line-strong);
+  }
+  .feature:last-child { border-right: 0; padding-right: 0; }
+  .feature:not(:first-child) { padding-left: var(--s-5); }
+
+  .feature__num {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--ink-60);
+  }
+  .feature__icon {
+    width: 80px; height: 80px;
+    background: var(--warm-white);
+    border: 1px solid var(--line-strong);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: var(--s-3);
+  }
+  .feature__icon svg { width: 40px; height: 40px; stroke: var(--charcoal); fill: none; stroke-width: 1.25; }
+  .feature h3 {
+    font-family: var(--font-serif); font-weight: 400; font-size: 26px;
+    line-height: 1.18; margin: 0;
+  }
+  .feature p {
+    font-size: 14px; line-height: 1.6; color: var(--ink-60);
+    margin: 0; max-width: 34ch;
+  }
+  .feature__meta {
+    margin-top: auto; padding-top: var(--s-4);
+    border-top: 1px dashed var(--line-strong);
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-60);
+    display: flex; justify-content: space-between;
+  }
+  .feature__meta strong { color: var(--charcoal); font-weight: 500; }
+
+  /* ——————————————————————————————————————
+     CTA banner in deep forest
+     —————————————————————————————————————— */
+  .cta-banner {
+    background: var(--forest);
+    color: var(--warm-white);
+    overflow: hidden;
+    position: relative;
+  }
+  .cta-banner::before {
+    /* Subtle paper grain */
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(45deg, rgba(249,246,241,0.04) 0 1px, transparent 1px 24px);
+    pointer-events: none;
+  }
+  .cta-banner::after {
+    /* gold accent line */
+    content: '';
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 4px; background: var(--gold);
+  }
+  .cta-banner__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--s-8) var(--s-7);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--s-6);
+    align-items: center;
+    position: relative;
+  }
+  .cta-banner__eyebrow {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold-300);
+    margin-bottom: var(--s-3);
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .cta-banner__eyebrow::before { content:''; width: 28px; height: 1px; background: var(--gold); }
+  .cta-banner__title {
+    font-family: var(--font-serif); font-weight: 400;
+    font-size: clamp(32px, 3.6vw, 52px);
+    line-height: 1.1; letter-spacing: -0.008em;
+    margin: 0;
+    max-width: 28ch;
+  }
+  .cta-banner__title em { font-style: italic; color: var(--gold-300); }
+  .cta-banner__title .arrow { color: var(--gold); font-style: normal; padding: 0 8px; }
+  .cta-banner__cta {
+    font-family: var(--font-sans); font-weight: 500; font-size: 15px;
+    letter-spacing: 0.01em;
+    background: var(--gold); color: var(--charcoal);
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    padding: 20px 30px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 12px;
+    text-decoration: none; line-height: 1;
+    transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+    box-shadow: var(--sh-1);
+  }
+  .cta-banner__cta:hover { background: var(--warm-white); color: var(--forest); border-color: var(--warm-white); }
+  .cta-banner__cta:active { transform: translateY(1px); }
+  .cta-banner__cta svg { width: 16px; height: 16px; }
+
+  .cta-banner__foot {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--s-7) var(--s-5);
+    display: flex; justify-content: space-between; align-items: center;
+    color: rgba(249,246,241,0.6);
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    position: relative;
+    border-top: 1px solid rgba(249,246,241,0.12);
+    padding-top: var(--s-4);
+  }
+  .cta-banner__foot strong { color: var(--gold-300); font-weight: 500; }
+
+  /* ——————————————————————————————————————
+     Responsive
+     —————————————————————————————————————— */
+  @media (max-width: 1100px) {
+    .nav__inner { grid-template-columns: 1fr auto; }
+    .nav__links { display: none; }
+    .header__grid, .customize__head { grid-template-columns: 1fr; gap: var(--s-5); }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .features { grid-template-columns: 1fr; }
+    .feature { border-right: 0; border-bottom: 1px solid var(--line-strong); padding: var(--s-5) 0; }
+    .feature:not(:first-child) { padding-left: 0; }
+    .feature:last-child { border-bottom: 0; }
+    .cta-banner__inner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .header, .grid-wrap, .strip, .customize__inner, .cta-banner__inner { padding-left: var(--s-5); padding-right: var(--s-5); }
+    .grid { grid-template-columns: 1fr; }
+    .strip { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+  }
+
+
+  /* ——————————————————————————————————————
+     Footer (shared across all marketing pages)
+     —————————————————————————————————————— */
+  .footer {
+    margin-top: var(--s-9);
+    background: var(--charcoal);
+    color: var(--warm-white);
+    position: relative;
+    overflow: hidden;
+  }
+  .footer::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--gold);
+  }
+  .footer::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, rgba(249,246,241,0.025) 0 1px, transparent 1px 24px);
+    pointer-events: none;
+  }
+  .footer__top {
+    max-width: 1440px; margin: 0 auto;
+    padding: var(--s-9) var(--s-7) var(--s-7);
+    display: grid;
+    grid-template-columns: 4fr 2fr 2fr 2fr 2fr;
+    gap: var(--s-6);
+    position: relative;
+  }
+  .footer__brand {
+    display: flex; flex-direction: column; gap: var(--s-4);
+    max-width: 32ch;
+  }
+  .footer__brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .footer__brand-glyph {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--warm-white);
+    position: relative;
+  }
+  .footer__brand-glyph::before { content:''; position: absolute; top: 4px; bottom: 4px; left: 50%; width: 1.5px; background: var(--warm-white); transform: translateX(-50%); }
+  .footer__brand-glyph::after  { content:''; position: absolute; left: 4px; right: 4px; top: 50%; height: 1.5px; background: var(--warm-white); transform: translateY(-50%); }
+  .footer__brand-word { font-family: var(--font-serif); font-size: 28px; letter-spacing: 0.005em; }
+  .footer__brand-word em { font-style: italic; font-weight: 500; }
+
+  .footer__tagline {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 18px; color: var(--gold-300);
+    line-height: 1.45; margin: 0;
+  }
+  .footer__address {
+    font-family: var(--font-sans); font-size: 13px; color: rgba(249,246,241,0.7);
+    line-height: 1.6; margin: 0;
+  }
+  .footer__address strong { color: var(--warm-white); font-weight: 500; }
+
+  .footer__col h4 {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold-300);
+    margin: 0 0 var(--s-4);
+    padding-bottom: var(--s-3);
+    border-bottom: 1px solid rgba(249,246,241,0.16);
+  }
+  .footer__col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .footer__col a {
+    font-family: var(--font-sans); font-size: 13px;
+    color: rgba(249,246,241,0.85); text-decoration: none;
+    transition: color 180ms ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .footer__col a:hover { color: var(--gold); }
+  .footer__col a .arr {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 12px; color: var(--gold-300);
+    opacity: 0; transform: translateX(-4px);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+  .footer__col a:hover .arr { opacity: 1; transform: translateX(0); }
+
+  .footer__news { grid-column: 5 / 6; }
+  .footer__news p {
+    font-size: 13px; color: rgba(249,246,241,0.7);
+    line-height: 1.55; margin: 0 0 var(--s-3); max-width: 28ch;
+  }
+  .footer__news-form {
+    display: flex; border: 1px solid rgba(249,246,241,0.2);
+    border-radius: 2px; overflow: hidden;
+    background: rgba(249,246,241,0.04);
+  }
+  .footer__news-form input {
+    flex: 1; min-width: 0;
+    background: transparent; border: 0; outline: none;
+    color: var(--warm-white);
+    font-family: var(--font-sans); font-size: 13px;
+    padding: 12px 14px;
+  }
+  .footer__news-form input::placeholder { color: rgba(249,246,241,0.4); }
+  .footer__news-form button {
+    background: var(--gold); color: var(--charcoal);
+    border: 0; padding: 12px 16px; cursor: pointer;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 500;
+    transition: background 200ms ease;
+  }
+  .footer__news-form button:hover { background: var(--warm-white); }
+
+  .footer__social { display: flex; gap: 10px; flex-wrap: wrap; margin-top: var(--s-4); }
+  .footer__social a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(249,246,241,0.25);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px;
+    color: var(--warm-white); text-decoration: none;
+    transition: background 200ms ease, border 200ms ease, color 200ms ease;
+  }
+  .footer__social a:hover { background: var(--gold); color: var(--charcoal); border-color: var(--gold); }
+  .footer__social svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+  .footer__social a.fill-glyph svg { fill: currentColor; stroke: none; }
+
+  .footer__bottom {
+    max-width: 1440px; margin: 0 auto;
+    padding: var(--s-4) var(--s-7);
+    border-top: 1px solid rgba(249,246,241,0.12);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(249,246,241,0.55);
+    position: relative; flex-wrap: wrap; gap: var(--s-4);
+  }
+  .footer__bottom a { color: rgba(249,246,241,0.7); text-decoration: none; margin-left: var(--s-4); }
+  .footer__bottom a:hover { color: var(--gold-300); }
+  .footer__bottom .left em { font-style: italic; color: var(--gold-300); text-transform: none; letter-spacing: 0; font-family: var(--font-serif); font-size: 13px; }
+
+  @media (max-width: 1100px) {
+    .footer__top { grid-template-columns: repeat(2, 1fr); }
+    .footer__brand { grid-column: 1 / -1; }
+    .footer__news { grid-column: auto; }
+  }
+  @media (max-width: 640px) {
+    .footer__top { grid-template-columns: 1fr; padding: var(--s-7) var(--s-5); }
+    .footer__bottom { padding: var(--s-4) var(--s-5); flex-direction: column; align-items: flex-start; }
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- ===== Nav ===== -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="Hero Landing.html">
+        <div class="nav__glyph" aria-hidden="true"></div>
+        <div class="nav__word">SR <em>Fab Tech</em></div>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="Product Showcase.html" class="active">Products</a>
+        <a href="For Brands.html">For Brands</a>
+        <a href="Marketing Services.html">Marketing</a>
+        <a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+      </nav>
+      <div class="nav__cta-wrap">
+        <a class="nav__sign" href="Contact.html#sign-in">Sign in</a>
+        <a class="nav__cta" href="For Brands.html">
+          Partner With Us
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8M7 3l3 3-3 3" /></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Page header ===== -->
+  <section class="header">
+    <div class="header__crumb">
+      <div>No. 02 &nbsp;·&nbsp; <strong>The catalog</strong> &nbsp;·&nbsp; 2026 / Spring</div>
+      <div class="pages">
+        <a href="#" class="on">Boxes</a>
+        <a href="#">Lids &amp; bands</a>
+        <a href="#">Inserts</a>
+        <a href="#">Packaging</a>
+      </div>
+    </div>
+
+    <div class="header__grid">
+      <div>
+        <div class="header__eyebrow">No. 02 — Products</div>
+        <h1 class="header__title">Crafted to <em>Carry</em><br />Your Brand.</h1>
+      </div>
+      <p class="header__desc">
+        Three working forms, finished to a brand's specification. <strong>Same workshop, same hands</strong> — the
+        compartment count, the lid, and the wood shift to fit your service. Photographed, packaged, and
+        delivered to your accounts on a fourteen-day cycle.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Catalog meta strip ===== -->
+  <div class="strip">
+    <div class="strip__count">
+      03 <span>core forms · 48 finishes</span>
+    </div>
+    <div class="strip__tags">
+      <span class="chip on">All</span>
+      <span class="chip">Single-tier</span>
+      <span class="chip">Stackable</span>
+      <span class="chip">Executive</span>
+      <span class="chip">Heritage</span>
+    </div>
+  </div>
+
+  <!-- ===== Product grid ===== -->
+  <section class="grid-wrap" id="products">
+    <div class="grid">
+
+      <!-- Card 1 — The Classic 3-Compartment -->
+      <article class="card">
+        <div class="card__media">
+          <div class="card__corner-tl">— 01 / Classic</div>
+          <div class="card__corner-br">4 : 5 · top-down</div>
+          <div class="silhouette" aria-hidden="true">
+            <!-- 3-compartment top-down silhouette -->
+            <svg viewBox="0 0 200 240" fill="none" stroke="#2D4A3E" stroke-width="1.2">
+              <rect x="20" y="40" width="160" height="160" />
+              <line x1="20" y1="120" x2="180" y2="120" />
+              <line x1="100" y1="120" x2="100" y2="200" />
+            </svg>
+          </div>
+          <span class="preview">Image · 4:5 · daylight</span>
+        </div>
+        <div class="card__body">
+          <div class="card__sku">SKU · B-04<strong>Made-to-order</strong></div>
+          <h3 class="card__name">The Classic<br /><em>3-Compartment.</em></h3>
+          <p class="card__desc">Three even bays for a balanced meal — rice, main, sides. Lacquered ash with a hand-oiled finish.</p>
+          <div class="card__specs">
+            <div class="card__spec"><span>Compartments</span><strong>3</strong></div>
+            <div class="card__spec"><span>Material</span><strong>Ash</strong></div>
+            <div class="card__spec"><span>MOQ</span><strong>240</strong></div>
+          </div>
+        </div>
+        <div class="card__foot">
+          <a class="tag--sample" href="Contact.html#sample">Request Sample</a>
+          <a class="card__detail" href="Product Showcase.html#spec">Spec sheet <span class="card__arrow">→</span></a>
+        </div>
+      </article>
+
+      <!-- Card 2 — The Stackable Duo -->
+      <article class="card">
+        <div class="card__media">
+          <div class="card__corner-tl">— 02 / Stackable</div>
+          <div class="card__corner-br">4 : 5 · top-down</div>
+          <div class="silhouette" aria-hidden="true">
+            <!-- stacked two-tier silhouette -->
+            <svg viewBox="0 0 200 240" fill="none" stroke="#2D4A3E" stroke-width="1.2">
+              <rect x="20" y="30" width="160" height="80" />
+              <rect x="20" y="130" width="160" height="80" />
+              <line x1="20" y1="70" x2="180" y2="70" />
+              <line x1="20" y1="170" x2="180" y2="170" />
+            </svg>
+          </div>
+          <span class="preview">Image · 4:5 · daylight</span>
+        </div>
+        <div class="card__body">
+          <div class="card__sku">SKU · B-08<strong>Most ordered</strong></div>
+          <h3 class="card__name">The Stackable<br /><em>Duo.</em></h3>
+          <p class="card__desc">Two tiers, banded with a fabric tie. Built for grab-and-go service and brand-forward unboxings.</p>
+          <div class="card__specs">
+            <div class="card__spec"><span>Compartments</span><strong>2 + 2</strong></div>
+            <div class="card__spec"><span>Material</span><strong>Hinoki</strong></div>
+            <div class="card__spec"><span>MOQ</span><strong>480</strong></div>
+          </div>
+        </div>
+        <div class="card__foot">
+          <a class="tag--sample" href="Contact.html#sample">Request Sample</a>
+          <a class="card__detail" href="Product Showcase.html#spec">Spec sheet <span class="card__arrow">→</span></a>
+        </div>
+      </article>
+
+      <!-- Card 3 — The Executive Single -->
+      <article class="card">
+        <div class="card__media">
+          <div class="card__corner-tl">— 03 / Executive</div>
+          <div class="card__corner-br">4 : 5 · top-down</div>
+          <div class="silhouette" aria-hidden="true">
+            <!-- single bay with center motif -->
+            <svg viewBox="0 0 200 240" fill="none" stroke="#2D4A3E" stroke-width="1.2">
+              <rect x="20" y="50" width="160" height="140" />
+              <rect x="60" y="90" width="80" height="60" />
+              <line x1="20" y1="120" x2="55" y2="120" />
+              <line x1="145" y1="120" x2="180" y2="120" />
+            </svg>
+          </div>
+          <span class="preview">Image · 4:5 · daylight</span>
+        </div>
+        <div class="card__body">
+          <div class="card__sku">SKU · B-22<strong>Engraving ready</strong></div>
+          <h3 class="card__name">The Executive<br /><em>Single.</em></h3>
+          <p class="card__desc">One generous bay, walnut-edged with a beeswax finish. Engraving and brand inlay is welcomed.</p>
+          <div class="card__specs">
+            <div class="card__spec"><span>Compartments</span><strong>1</strong></div>
+            <div class="card__spec"><span>Material</span><strong>Walnut</strong></div>
+            <div class="card__spec"><span>MOQ</span><strong>120</strong></div>
+          </div>
+        </div>
+        <div class="card__foot">
+          <a class="tag--sample" href="Contact.html#sample">Request Sample</a>
+          <a class="card__detail" href="Product Showcase.html#spec">Spec sheet <span class="card__arrow">→</span></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== Customization callout ===== -->
+  <section class="customize" id="customize">
+    <div class="customize__inner">
+      <div class="customize__head">
+        <div>
+          <div class="customize__eyebrow">No. 03 — Customization</div>
+          <h2 class="customize__title">Every Detail,<br /><em>Your Brand.</em></h2>
+        </div>
+        <p class="customize__lede">
+          The form is ours. The signature is yours. We pair workshop with brand —
+          three points of customization, all included in the manufacturing run.
+        </p>
+      </div>
+
+      <div class="features">
+
+        <!-- Feature 01 — Logo Engraving -->
+        <div class="feature">
+          <div class="feature__num">— 01</div>
+          <div class="feature__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <!-- A V-cut burin tool over an etched mark -->
+              <path d="M8 30 L14 24 L20 24 L26 18" />
+              <path d="M26 18 L32 12" />
+              <path d="M14 24 L18 28" />
+              <rect x="5" y="33" width="30" height="1.5" stroke-width="1.5" />
+              <circle cx="22" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <h3>Custom Logo Engraving.</h3>
+          <p>Laser-etched into the wood at 0.3 mm depth — your wordmark or seal, integrated into the lid or the band.</p>
+          <div class="feature__meta">
+            <span>— Method</span><strong>CO₂ laser</strong>
+          </div>
+        </div>
+
+        <!-- Feature 02 — Brand Color Matching -->
+        <div class="feature">
+          <div class="feature__num">— 02</div>
+          <div class="feature__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <!-- Three swatch chips on a card with a tick mark -->
+              <rect x="6" y="8" width="28" height="24" />
+              <rect x="10" y="13" width="6" height="14" fill="#2D4A3E" stroke="none" />
+              <rect x="17" y="13" width="6" height="14" fill="#C9A84C" stroke="none" />
+              <rect x="24" y="13" width="6" height="14" fill="#E8E0D5" stroke="none" />
+              <path d="M6 36 L34 36" stroke-width="1.2" />
+            </svg>
+          </div>
+          <h3>Brand Color Matching.</h3>
+          <p>Lacquer, fabric ties, and printed inserts mixed to a Pantone or HKS reference, sampled before production.</p>
+          <div class="feature__meta">
+            <span>— Tolerance</span><strong>ΔE &lt; 1.5</strong>
+          </div>
+        </div>
+
+        <!-- Feature 03 — Custom Packaging & Inserts -->
+        <div class="feature">
+          <div class="feature__num">— 03</div>
+          <div class="feature__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <!-- Outer box with a banded ribbon and folded insert -->
+              <rect x="6" y="10" width="28" height="22" />
+              <path d="M6 17 L34 17" />
+              <path d="M14 10 L14 32" />
+              <path d="M14 14 L20 18 L26 14" stroke-width="1.2" />
+              <path d="M6 22 L34 22" stroke-dasharray="2 2" />
+            </svg>
+          </div>
+          <h3>Custom Packaging &amp; Inserts.</h3>
+          <p>Outer carton, printed wrap, and recipe or care cards. Shipped to your fulfilment or directly to the end customer.</p>
+          <div class="feature__meta">
+            <span>— Includes</span><strong>FSC kraft, ribbon, card</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Deep green CTA banner ===== -->
+  <section class="cta-banner" id="sample">
+    <div class="cta-banner__inner">
+      <div>
+        <div class="cta-banner__eyebrow">— A free sample kit, posted within five days</div>
+        <h2 class="cta-banner__title">
+          Ready to see your brand <em>on a SR Fab Tech box?</em>
+          <span class="arrow">→</span>
+        </h2>
+      </div>
+      <a class="cta-banner__cta" href="Contact.html#sample">
+        Get a Free Sample Kit
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M3 8h10M9 4l4 4-4 4" />
+        </svg>
+      </a>
+    </div>
+    <div class="cta-banner__foot">
+      <span>Posted from Kuramae, Tokyo</span>
+      <span><strong>No commitment</strong> · 5–7 business days · Includes spec sheet, finish chips, and one B-04 sample</span>
+    </div>
+  </section>
+
+
+  <!-- ===== Footer (shared) ===== -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__brand-lockup" href="Hero Landing.html">
+          <div class="footer__brand-glyph" aria-hidden="true"></div>
+          <div class="footer__brand-word">SR <em>Fab Tech</em></div>
+        </a>
+        <p class="footer__tagline">"We make the box, not the marketing."</p>
+        <p class="footer__address">
+          <strong>Workshop 4, Kuramae</strong><br />
+          Taito-ku, Tokyo 111-0051<br />
+          Japan
+        </p>
+        <div class="footer__social" aria-label="Social">
+          <a href="#" aria-label="Instagram" class="fill-glyph">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="2" y="2" width="12" height="12" rx="3" fill="none" stroke="currentColor" />
+              <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" />
+              <circle cx="11.5" cy="4.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 16 16">
+              <rect x="2" y="2" width="12" height="12" />
+              <line x1="5" y1="6.5" x2="5" y2="12" stroke-width="1.6" />
+              <circle cx="5" cy="4.6" r="0.8" fill="currentColor" stroke="none" />
+              <path d="M7.5 12 L7.5 6.5 M7.5 8.5 C 9 6.5, 12 6.8, 12 9.5 L 12 12" stroke-width="1.6" />
+            </svg>
+          </a>
+          <a href="#" aria-label="X / Twitter">
+            <svg viewBox="0 0 16 16">
+              <path d="M3 3 L13 13 M13 3 L3 13" stroke-width="1.4" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <svg viewBox="0 0 16 16">
+              <circle cx="8" cy="8" r="6" />
+              <path d="M8.5 4 C 11 4, 12 6, 11 8 C 10 10, 8 10, 7.5 8.5" />
+              <path d="M7.5 8.5 L 6.5 13" />
+            </svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="fill-glyph">
+            <svg viewBox="0 0 16 16">
+              <rect x="2" y="4" width="12" height="8" rx="1.5" fill="none" stroke="currentColor" />
+              <path d="M7 6.5 L10 8 L7 9.5 Z" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>— Products</h4>
+        <ul>
+          <li><a href="Product Showcase.html">Catalog <span class="arr">→</span></a></li>
+          <li><a href="Product Showcase.html#classic">Classic 3-Comp <span class="arr">→</span></a></li>
+          <li><a href="Product Showcase.html#stackable">Stackable Duo <span class="arr">→</span></a></li>
+          <li><a href="Product Showcase.html#executive">Executive Single <span class="arr">→</span></a></li>
+          <li><a href="Product Showcase.html#heritage">Heritage program <span class="arr">→</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>— Partnership</h4>
+        <ul>
+          <li><a href="For Brands.html">For brands <span class="arr">→</span></a></li>
+          <li><a href="Marketing Services.html">Marketing studio <span class="arr">→</span></a></li>
+          <li><a href="Contact.html#sample">Sample kit <span class="arr">→</span></a></li>
+          <li><a href="Marketing Services.html#case-studies">Case studies <span class="arr">→</span></a></li>
+          <li><a href="#">Partner portal <span class="arr">→</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>— Workshop</h4>
+        <ul>
+          <li><a href="About.html">About <span class="arr">→</span></a></li>
+          <li><a href="About.html#journal">The Journal <span class="arr">→</span></a></li>
+          <li><a href="About.html#provenance">Provenance <span class="arr">→</span></a></li>
+          <li><a href="Contact.html#visit">Tours <span class="arr">→</span></a></li>
+          <li><a href="About.html#careers">Careers <span class="arr">→</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col footer__news">
+        <h4>— The Quarterly</h4>
+        <p>One letter every three months. Workshop notes, new releases, the occasional recipe.</p>
+        <form class="footer__news-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').innerHTML='✓ Subscribed';">
+          <input type="email" placeholder="name@company.com" />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="left">
+        © 2026 SR Fab Tech Manufacturing K.K. &nbsp;·&nbsp; <em>Made to order from Kuramae, Tokyo.</em>
+      </div>
+      <div class="right">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Imprint</a>
+        <a href="#">Press kit</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

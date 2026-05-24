@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>04 — Spacing &amp; Shape · SR Fab Tech</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(249, 246, 241, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px var(--s-8);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .nav a { color: var(--charcoal); text-decoration: none; }
+  .nav a:hover { color: var(--forest); }
+  .nav__crumb span { color: var(--ink-60); }
+
+  /* Spacing scale */
+  .scale {
+    display: grid;
+    grid-template-columns: 100px 80px 80px 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .scale__row {
+    display: contents;
+  }
+  .scale__row > div {
+    padding: var(--s-4) var(--s-3);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center;
+  }
+  .scale__token { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--charcoal); }
+  .scale__px { font-family: var(--font-mono); font-size: 11px; color: var(--ink-60); }
+  .scale__use { font-size: 13px; color: var(--ink-60); }
+  .scale__bar div {
+    background: var(--forest);
+    height: 14px;
+  }
+
+  /* Grid demo */
+  .grid-demo {
+    background: var(--matte-beige);
+    padding: var(--s-7);
+    position: relative;
+  }
+  .grid-demo__rule {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--s-3);
+  }
+  .grid-demo__rule div {
+    height: 320px;
+    background: rgba(45, 74, 62, 0.08);
+    border-top: 1px solid var(--forest);
+  }
+  .grid-demo__overlay {
+    position: absolute; inset: var(--s-7);
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-5);
+    pointer-events: none;
+  }
+  .grid-demo__overlay > div {
+    background: var(--warm-white);
+    border: 1px solid var(--line);
+    padding: var(--s-5);
+  }
+  .grid-demo__overlay h3 { font-family: var(--font-serif); font-weight: 400; font-size: 28px; margin: 0 0 var(--s-3); }
+  .grid-demo__overlay p { font-size: 13px; color: var(--ink-60); margin: 0; line-height: 1.55; }
+  .grid-demo__overlay .eyebrow { margin-bottom: var(--s-3); }
+  .grid-demo__meta {
+    position: absolute; bottom: var(--s-3); right: var(--s-3);
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--forest);
+    background: var(--warm-white);
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+  }
+
+  /* Radius */
+  .radii {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--s-5);
+  }
+  .radii__card {
+    border: 1px solid var(--line);
+    padding: var(--s-5);
+    background: var(--warm-white);
+  }
+  .radii__card .preview {
+    height: 120px;
+    background: var(--matte-beige);
+    margin-bottom: var(--s-4);
+  }
+  .radii__card .preview.r0    { border-radius: 0; }
+  .radii__card .preview.r1    { border-radius: 2px; }
+  .radii__card .preview.r2    { border-radius: 4px; }
+  .radii__card .preview.r3    { border-radius: 8px; }
+  .radii__card .preview.rf    { border-radius: 999px; }
+  .radii__card h4 { font-family: var(--font-serif); font-size: 18px; font-weight: 400; margin: 0 0 4px; }
+  .radii__card span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-60); display: block; margin-bottom: 4px; }
+  .radii__card p { font-size: 12px; color: var(--ink-60); margin: var(--s-2) 0 0; line-height: 1.5; }
+
+  /* Shadow */
+  .shadows {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-5);
+    background: var(--matte-beige);
+    padding: var(--s-7);
+  }
+  .shadows__card {
+    background: var(--warm-white);
+    padding: var(--s-5);
+    height: 200px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .shadows__card.s0 { box-shadow: none; border: 1px solid var(--line); }
+  .shadows__card.s1 { box-shadow: var(--sh-1); }
+  .shadows__card.s2 { box-shadow: var(--sh-2); }
+  .shadows__card.s3 { box-shadow: var(--sh-3); }
+  .shadows__card h4 { font-family: var(--font-serif); font-size: 22px; font-weight: 400; margin: 0; }
+  .shadows__card .meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-60); }
+
+  /* Density */
+  .density {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--s-5);
+  }
+  .density__card { border: 1px solid var(--line); padding: var(--s-5); background: var(--warm-white); }
+  .density__card h4 { font-family: var(--font-serif); font-weight: 400; font-size: 20px; margin: 0 0 var(--s-3); }
+  .density__card .row { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--ink-60); padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .density__card .row:last-of-type { border-bottom: 0; }
+  .density__card .row strong { color: var(--charcoal); font-weight: 500; }
+  .density__card .note { font-size: 12px; color: var(--ink-60); margin-top: var(--s-3); border-top: 1px solid var(--line); padding-top: var(--s-3); }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html">← SR Fab Tech / Design System</a>
+    <div class="nav__crumb">04 · <span>Spacing &amp; Shape</span></div>
+  </nav>
+
+  <main class="ds-page">
+    <header class="ds-page__head">
+      <div>
+        <div class="eyebrow">Chapter 04</div>
+        <h1 class="ds-page__title">Spacing &amp; Shape.</h1>
+      </div>
+      <div class="ds-page__crumb">4px base &nbsp;·&nbsp; <span>10 stops</span></div>
+    </header>
+
+    <!-- Scale -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">4.1 — Spacing scale</div>
+        <div>
+          <h2 class="ds-section__heading">Ten stops, multiples of four.</h2>
+          <p class="ds-section__desc">Use scale tokens — never inline pixel values. Generosity above 32px is expected; this is a premium layout system.</p>
+        </div>
+      </div>
+
+      <div class="scale">
+        <div class="scale__row">
+          <div class="scale__token">s-1</div><div class="scale__px">4 px</div><div class="scale__bar"><div style="width:4px;"></div></div><div class="scale__use">Hairline gaps, icon-to-label</div>
+        </div>
+        <div class="scale__row">
+          <div class="scale__token">s-2</div><div class="scale__px">8 px</div><div class="scale__bar"><div style="width:8px;"></div></div><div class="scale__use">Inline chip padding</div>
+        </div>
+        <div class="scale__row">
+          <div class="scale__token">s-3</div><div class="scale__px">12 px</div><div class="scale__bar"><div style="width:12px;"></div></div><div class="scale__use">Stack within a card</div>
+        </div>
+        <div class="scale__row">
+          <div class="scale__token">s-4</div><div class="scale__px">16 px</div><div class="scale__bar"><div style="width:16px;"></div></div><div class="scale__use">Default control padding</div>
+        </div>
+        <div class="scale__row">
+          <div class="scale__token">s-5</div><div class="scale__px">24 px</div><div class="scale__bar"><div style="width:24px;"></div></div><div class="scale__use">Card padding, group gap</div>
+        </div>
+        <div class="scale__row">
+          <div class="scale__token">s-6</div><div class="scale__px">32 px</div><div class="scale__bar"><div style="width:32px;"></div></div><div class="scale__use">Section internal padding</div>
+        </div>
+        <div class="scale__row">
+          <div class="scale__token">s-7</div><div class="scale__px">48 px</div><div class="scale__bar"><div style="width:48px;"></div></div><div class="scale__use">Hero padding, modal margin</div>
+        </div>
+        <div class="scale__row">
+          <div class="scale__token">s-8</div><div class="scale__px">64 px</div><div class="scale__bar"><div style="width:64px;"></div></div><div class="scale__use">Page gutter, section break</div>
+        </div>
+        <div class="scale__row">
+          <div class="scale__token">s-9</div><div class="scale__px">96 px</div><div class="scale__bar"><div style="width:96px;"></div></div><div class="scale__use">Editorial breathing, between chapters</div>
+        </div>
+        <div class="scale__row">
+          <div class="scale__token">s-10</div><div class="scale__px">128 px</div><div class="scale__bar"><div style="width:128px;"></div></div><div class="scale__use">Reserve. Approval required.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">4.2 — Grid</div>
+        <div>
+          <h2 class="ds-section__heading">Twelve columns, 12px gutter.</h2>
+          <p class="ds-section__desc">Editorial spreads use a 5/7 asymmetric split. Product UI uses a 4/8 split with a sidebar. Content max-width is 1280px.</p>
+        </div>
+      </div>
+
+      <div class="grid-demo">
+        <div class="grid-demo__rule">
+          <div></div><div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div><div></div>
+        </div>
+        <div class="grid-demo__overlay">
+          <div>
+            <div class="eyebrow">— 5 col</div>
+            <h3>The product is the hero.</h3>
+            <p>Editorial spreads sit on a 5/7 asymmetric grid. Forty-percent caption, sixty-percent canvas, never reversed.</p>
+          </div>
+          <div>
+            <div class="eyebrow">— 7 col</div>
+            <h3>Composition supports it.</h3>
+            <p>Body copy and supporting imagery occupy the larger column. Hairlines align to the grid; floating elements never cross a column boundary.</p>
+          </div>
+        </div>
+        <div class="grid-demo__meta">12 · 12 · max 1280</div>
+      </div>
+    </section>
+
+    <!-- Radii -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">4.3 — Radii</div>
+        <div>
+          <h2 class="ds-section__heading">Sharp by default. Soft only where touch demands.</h2>
+          <p class="ds-section__desc">Sharp corners convey precision and craft. Pill-shape is reserved for status chips and pagination.</p>
+        </div>
+      </div>
+
+      <div class="radii">
+        <div class="radii__card">
+          <div class="preview r0"></div>
+          <span>r-0</span><h4>Sharp</h4>
+          <p>Default. Cards, panels, inputs.</p>
+        </div>
+        <div class="radii__card">
+          <div class="preview r1"></div>
+          <span>r-1 · 2 px</span><h4>Hairline soft</h4>
+          <p>Buttons, toggles, focused inputs.</p>
+        </div>
+        <div class="radii__card">
+          <div class="preview r2"></div>
+          <span>r-2 · 4 px</span><h4>Soft</h4>
+          <p>Tooltip, dropdown menu surface.</p>
+        </div>
+        <div class="radii__card">
+          <div class="preview r3"></div>
+          <span>r-3 · 8 px</span><h4>Card</h4>
+          <p>Premium product cards, sheets.</p>
+        </div>
+        <div class="radii__card">
+          <div class="preview rf"></div>
+          <span>r-full</span><h4>Pill</h4>
+          <p>Status chips, swatches, avatars.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shadows -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">4.4 — Elevation</div>
+        <div>
+          <h2 class="ds-section__heading">Four levels, restrained.</h2>
+          <p class="ds-section__desc">Light comes from above and slightly forward. Avoid colored or saturated shadows — they break the paper feel.</p>
+        </div>
+      </div>
+
+      <div class="shadows">
+        <div class="shadows__card s0">
+          <div class="meta">— Level 00</div>
+          <h4>Flat</h4>
+          <div class="meta">Hairline only</div>
+        </div>
+        <div class="shadows__card s1">
+          <div class="meta">— Level 01</div>
+          <h4>Resting</h4>
+          <div class="meta">sh-1 · 2px / 4%</div>
+        </div>
+        <div class="shadows__card s2">
+          <div class="meta">— Level 02</div>
+          <h4>Hover</h4>
+          <div class="meta">sh-2 · 12px / 6%</div>
+        </div>
+        <div class="shadows__card s3">
+          <div class="meta">— Level 03</div>
+          <h4>Floating</h4>
+          <div class="meta">sh-3 · 32px / 10%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Density -->
+    <section class="ds-section">
+      <div class="ds-section__head">
+        <div class="ds-section__num">4.5 — Density profiles</div>
+        <div>
+          <h2 class="ds-section__heading">Three modes for different surfaces.</h2>
+          <p class="ds-section__desc">Marketing surfaces breathe. Procurement dashboards are denser. Specifications PDFs are the densest.</p>
+        </div>
+      </div>
+
+      <div class="density">
+        <div class="density__card">
+          <h4>Editorial</h4>
+          <div class="row"><span>Section gap</span><strong>96 px</strong></div>
+          <div class="row"><span>Card padding</span><strong>32 px</strong></div>
+          <div class="row"><span>Body size</span><strong>15 / 24</strong></div>
+          <div class="row"><span>Line length</span><strong>60 ch</strong></div>
+          <p class="note">For marketing pages, brand microsites, case studies.</p>
+        </div>
+        <div class="density__card">
+          <h4>Application</h4>
+          <div class="row"><span>Section gap</span><strong>48 px</strong></div>
+          <div class="row"><span>Card padding</span><strong>20 px</strong></div>
+          <div class="row"><span>Body size</span><strong>14 / 22</strong></div>
+          <div class="row"><span>Line length</span><strong>72 ch</strong></div>
+          <p class="note">For partner portal, order management, account.</p>
+        </div>
+        <div class="density__card">
+          <h4>Document</h4>
+          <div class="row"><span>Section gap</span><strong>24 px</strong></div>
+          <div class="row"><span>Card padding</span><strong>16 px</strong></div>
+          <div class="row"><span>Body size</span><strong>11 / 16</strong></div>
+          <div class="row"><span>Line length</span><strong>80 ch</strong></div>
+          <p class="note">For quotes, spec sheets, printed contracts.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
